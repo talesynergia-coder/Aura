@@ -14,9 +14,8 @@ Your Spotify redirect URI stays the same as before if the URL doesn't change.
 ## Playback
 AURA plays the music itself in the browser (Spotify's Web Playback SDK, Premium required) — the Spotify app doesn't need to be open. You sign in once; AURA reads your playlists from that login. Pressing play with nothing loaded starts the last playlist you played (or your first playlist, or Liked Songs).
 
-## First-run tour & Simple mode
+## First-run tour
 - The first time AURA starts it walks you through the dock, library, lyrics, study tracker, settings and spatial view with a spotlight tour. Replay it any time with the **?** button in the top bar, **H**, or Settings → Help.
-- **Settings → Simple mode** (the switch at the top of the panel) gives bigger text and buttons, solid panels instead of glass, and no motion — the same options, just calmer. It also honours your system's reduce-motion setting.
 
 ## Spatial layout (floating 3D panels)
 Settings → Layout → Preset → **Spatial**, the cube button in the top bar, or press V.

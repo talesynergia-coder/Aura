@@ -505,27 +505,8 @@ body.scn #stage,body.scn #kin,body.scn #cons{display:none!important}
 #tourCard .tc-b button.pri{background:var(--accent);color:#000}
 #tourCard .tc-b button:disabled{opacity:.3}
 @media(max-width:520px){#tourCard{width:calc(100vw - 24px)}}
-/* ───────── simple mode ───────── */
-body.simple #vig,body.simple #cons{display:none!important}
-body.simple #bg .bgl{opacity:.5}
-body.simple .qrow,body.simple #weather,body.simple .card2,body.simple .sx-card{background:rgba(12,13,19,.86);backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid rgba(255,255,255,.13)}
-body.simple #art.spin{animation:none!important}
-body.simple #panel{width:min(460px,100vw);background:#0b0c12}
-body.simple #pbody{font-size:14.5px}
-body.simple summary{font-size:13px;padding:15px 0}
-body.simple .row{min-height:48px;padding:10px 0}
-body.simple .row label{opacity:.96;font-size:14px;line-height:1.35}
-body.simple .row input[type=text],body.simple .row select,body.simple #search{font-size:14px;padding:11px 12px;min-width:170px}
-body.simple .row input[type=range]{width:150px;height:30px}
-body.simple .sw{width:50px;height:30px}body.simple .sw i::after{width:24px;height:24px}body.simple .sw input:checked+i::after{transform:translateX(20px)}
-body.simple .btn{font-size:14px;padding:12px 16px}
-body.simple .ib{width:48px;height:48px}body.simple #dock .ib{width:50px;height:50px}body.simple #btnPlay{width:58px!important;height:58px!important}
-body.simple .tab{font-size:13px;padding:9px 14px}
-body.simple .chip{font-size:13px;padding:9px 14px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
-.set-top{margin:4px 0 10px;padding:2px 0 10px;border-bottom:1px solid rgba(255,255,255,.08)}
-.set-top .row label{font-size:14px!important;opacity:.95}
 </style>
 </head>
 <body>
@@ -692,12 +673,13 @@ const DEFAULTS={
   stimer:{show:false},sexam:{show:false},sprog:{show:false},stoday:{show:false},
   scene:'',scn:{led:'amber'},
   spatial:{on:false,shape:'ring',lyricStyle:'mix',auto:true,dwell:20,drift:true,panels:{player:true,lyrics:true,study:true,queue:true,clock:true}},
-  ui:{autoHide:true,idleSecs:4,pollMs:1500,browserPlayer:true,wakeLock:true,device:'',simple:false,tourDone:false},
+  ui:{autoHide:true,idleSecs:4,pollMs:1500,browserPlayer:true,wakeLock:true,device:'',tourDone:false},
   widgets:{}
 };
 DEFAULTS.widgets=Object.fromEntries(WIDGETS.map(w=>{const q=PRESETS.orbit.pos[w]||EXTRA_POS[w];return[w,{x:q[0],y:q[1],s:q[2]}]}));
 const _old=store.get('aura.cfg',{})||{};
 let cfg=merge(DEFAULTS,store.get('needle.cfg',null)||{clientId:_old.clientId||DEFAULTS.clientId});
+if(cfg.ui)delete cfg.ui.simple;/* retired option, dropped from saved settings */
 if(!cfg.clientId||cfg.clientId==='599e9eb44fcf4a729e8ad3d5afdd7f10')cfg.clientId=DEFAULTS.clientId;
 const save=()=>store.set('needle.cfg',cfg);
 const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -733,7 +715,6 @@ function apply(){
   const L=$('#lyr');L.classList.toggle('up',cfg.lyrics.upper);L.dataset.align=cfg.lyrics.align;
   $('#lyrics').style.textAlign=cfg.lyrics.align;
   sizeViz();updateAccent();applyBg();renderLyrics(true);renderQueue();applyExtras();tickClock();syncScene();syncSpatial();
-  document.body.classList.toggle('simple',!!cfg.ui.simple);
   document.title=S.track?`${S.track.name} · ${S.track.artists}`:'AURA';
 }
 /* background */
@@ -1450,7 +1431,7 @@ const TOUR=[
   {el:'#tbLib',t:'Your library',d:'Playlists, albums, Liked Songs, recent tracks and search — pick anything and it starts playing right here.'},
   {el:'#tbLyr',t:'Change how lyrics look',d:'Cycle between focus, full scroll, constellation stars and kinetic words. Or press Y.'},
   {el:'#tbStudy',t:'Study tracker',d:'Days to your exam, a study timer, chapters and monthly minutes. Everything stays on this device — use Backup inside the panel to move it.'},
-  {el:'#tbSet',t:'Make it yours',d:'Themes, layouts, scenes, lyrics and behaviour. <b>Simple mode</b> at the top gives you bigger text and buttons with every option still available.'},
+  {el:'#tbSet',t:'Make it yours',d:'Themes, layouts, scenes, lyrics and behaviour — fonts, colours, what sits on screen and how it all moves. Changes save as you make them.'},
   {el:'#tbSpace',t:'Spatial view',d:'Floating 3D panels the camera flies between — press V. Layout mode (E) lets you drag widgets around the classic layouts.'},
   {el:'#tbTour',t:'Need this again?',d:'This ? button, H, or Settings → Help reopens the tour at any time. That’s everything — enjoy AURA.'}
 ];
@@ -1492,27 +1473,6 @@ $('#tourPrev').onclick=()=>{if(tourI>0){tourI--;showTourStep()}};
 $('#tourSkip').onclick=()=>endTour();
 addEventListener('resize',()=>{if(tourOn)placeTour()});
 function maybeTour(){if(cfg.ui.tourDone||tourOn)return;setTimeout(()=>{if(!tourOn&&!$('#welcome').classList.contains('show'))startTour()},1100)}
-
-/* ───────── simple mode ───────── */
-function setSimple(on){
-  cfg.ui.simple=!!on;
-  if(on){cfg.spatial.on=false;cfg.scene='';if(document.body.classList.contains('editing'))setEdit(false)}
-  save();apply();if(panelKind==='settings')buildSettings();
-  toast(on?'Simple mode on — bigger text, bigger buttons, less motion. Every option is still here.':'Simple mode off',4200);
-}
-function settingsTop(){
-  const w=h('div','set-top');
-  const r=h('div','row');const l=h('label',null,'Simple mode');
-  const sw=h('span','sw');sw.innerHTML='<input type="checkbox"><i></i>';
-  const inp=sw.firstChild;inp.checked=!!cfg.ui.simple;inp.setAttribute('aria-label','Simple mode');
-  inp.onchange=()=>setSimple(inp.checked);
-  r.append(l,sw);w.appendChild(r);
-  w.appendChild(h('p','note','Bigger text and controls, solid panels, no motion. Every setting stays exactly where it was, and you can switch it off any time.'));
-  const bt=h('button','btn','🧭  Take the tour again');
-  bt.onclick=()=>{closePanel();setTimeout(()=>startTour(),150)};
-  const rb=h('div','row');rb.appendChild(bt);w.appendChild(rb);
-  return w;
-}
 
 /* ───────── settings panel ───────── */
 const opt=a=>a.map(x=>Array.isArray(x)?x:[x,x]);
@@ -1618,8 +1578,7 @@ const SCHEMA=[
   {type:'note',l:'Turns this page into its own Spotify speaker — no Spotify app needed (Premium required). Works in desktop Chrome, Edge, Firefox and Safari. iPad/iPhone browsers may refuse it; AURA then falls back to the Spotify app automatically.'}]},
  {t:'Help',items:[
   {type:'btn',l:'🧭  Take the guided tour',fn:()=>{closePanel();setTimeout(()=>startTour(),150)}},
-  {type:'note',l:'Keys: Space play / pause · N next · P previous · ← → skip 10 seconds · Y lyrics view · L library · D devices · T study · S settings · E layout mode · V spatial view · F fullscreen · H or ? this tour · Esc close.'},
-  {type:'note',l:'Simple mode is the switch at the top of this panel — bigger text and controls with every option still available.'}]},
+  {type:'note',l:'Keys: Space play / pause · N next · P previous · ← → skip 10 seconds · Y lyrics view · L library · D devices · T study · S settings · E layout mode · V spatial view · F fullscreen · H or ? this tour · Esc close.'}]},
  {t:'Data',items:[
   {type:'btn',l:'Export settings',fn:exportCfg},{type:'importbtn'},
   {type:'btn',l:'Reset everything',fn:()=>{if(confirm('Reset all settings?')){const id=cfg.clientId;cfg=merge(DEFAULTS,{clientId:id});save();apply();buildSettings()}}}]}
@@ -1633,7 +1592,6 @@ function onChange(k){if(k==='img.size')cfg.img.w=cfg.img.h=cfg.img.size;save();a
   if(k==='clientId')$('#wClient').value=cfg.clientId}
 function buildSettings(){
   pbody.textContent='';
-  pbody.appendChild(settingsTop());
   for(const sec of SCHEMA){const d=document.createElement('details');if(sec.open)d.open=true;const sm=document.createElement('summary');sm.textContent=sec.t;d.appendChild(sm);
     for(const it of sec.items){
       if(it.type==='custom'){d.appendChild(it.build());continue}
