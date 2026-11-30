@@ -5,7 +5,7 @@ Full-screen Spotify vinyl player + built-in NEET study tracker.
 ## Files
 - index.html — the whole app
 - manifest.webmanifest — installable app (Add to Home Screen)
-- icon.svg, icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png — app icons, in the repo root
+- icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png — app icons (white mark on black), in the repo root
 
 ## Deploy (GitHub Pages)
 Put all of these in the repo root, then enable Pages.
