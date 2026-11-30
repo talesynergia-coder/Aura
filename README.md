@@ -12,12 +12,7 @@ Put all of these in the repo root, then enable Pages.
 Your Spotify redirect URI stays the same as before if the URL doesn't change.
 
 ## Playback
-AURA plays the music itself — no other app has to be open.
-
-- **Saved playlists (a Spotify playlist, without Spotify):** open a playlist in Library → *Playlists* and press **⤓ Save offline**. AURA keeps the playlist's name, artwork, order and every song on the device, then plays it from audio files stored here — matched automatically by song and artist (file names like `Artist - Song.mp3`). Spotify does not let apps download its audio, so the files come from you; after that everything plays offline and Premium isn't needed.
-
-- **On this device (no account needed):** Library → *On this device* → *Add music*. Your files are copied into the browser's own storage (IndexedDB) and never uploaded; AURA reads their tags and artwork, finds lyrics, and plays them through every layout. Works offline, with no Spotify app, sign-in or Premium.
-- **Spotify:** AURA plays Spotify in the browser with the Web Playback SDK (Premium required) — the Spotify app doesn't need to be open. You sign in once; AURA reads your playlists from that login. Pressing play with nothing loaded starts the last playlist you played (or your first playlist, or Liked Songs).
+AURA plays the music itself in the browser (Spotify's Web Playback SDK, Premium required) — the Spotify app doesn't need to be open. You sign in once; AURA reads your playlists from that login. Pressing play with nothing loaded starts the last playlist you played (or your first playlist, or Liked Songs).
 
 ## First-run tour & Simple mode
 - The first time AURA starts it walks you through the dock, library, lyrics, study tracker, settings and spatial view with a spotlight tour. Replay it any time with the **?** button in the top bar, **H**, or Settings → Help.
