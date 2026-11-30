@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AURA</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#05060a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -146,7 +146,7 @@ code,.code{font:11.5px ui-monospace,Menlo,Consolas,monospace;background:rgba(255
 .card span{display:block;font-size:11px;opacity:.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .back{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.1);margin:8px 0 12px}
 .dhead{display:flex;gap:14px;align-items:center}.dhead img{width:92px;height:92px;border-radius:12px;object-fit:cover;background:#222;flex:none}.dhead b{font-size:17px;display:block;line-height:1.2}.dhead span{font-size:12px;opacity:.6}
-.dacts{display:flex;gap:8px;margin:12px 0}
+.dacts{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
 .trow{display:flex;align-items:center;gap:10px;width:100%;padding:7px 6px;border-radius:10px;cursor:pointer}.trow:hover,.trow:active{background:rgba(255,255,255,.08)}.trow.now{background:color-mix(in srgb,var(--accent) 22%,transparent)}
 .trow .n{width:22px;text-align:center;font-size:12px;opacity:.5;font-variant-numeric:tabular-nums;flex:none}
 .trow img{width:40px;height:40px;border-radius:7px;object-fit:cover;background:#222;flex:none}
@@ -490,6 +490,50 @@ body.scn #stage,body.scn #kin,body.scn #cons{display:none!important}
 .pz-cap{min-height:24%;padding:5% 4% 7%;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Bradley Hand','Segoe Script','Marker Felt','Caveat',cursive;font-weight:700;font-size:clamp(20px,3.8vh,36px);line-height:1.15;color:#2a2a35}
 .pz-tape{position:absolute;top:-16px;left:50%;width:34%;height:34px;transform:translateX(-50%) rotate(-2deg);background:rgba(255,235,160,.55);box-shadow:0 2px 4px rgba(0,0,0,.2)}
 .pz-nm{position:absolute;left:0;right:0;bottom:-9vh;text-align:center;color:#f3e9d6;font:600 clamp(13px,2vh,18px)/1.3 var(--font);opacity:.8}
+/* ───────── guided tour ───────── */
+#tour{position:fixed;inset:0;display:none;z-index:70}
+#tour.on{display:block}
+#tourSpot{position:fixed;pointer-events:none;border-radius:18px;border:2px solid var(--accent);box-shadow:0 0 0 9999px rgba(4,5,9,.8),0 0 40px -6px var(--accent);transition:left .3s cubic-bezier(.2,.8,.2,1),top .3s cubic-bezier(.2,.8,.2,1),width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1)}
+#tourCard{position:fixed;width:min(370px,92vw);padding:18px 20px 16px;border-radius:18px;background:rgba(15,16,23,.97);border:1px solid rgba(255,255,255,.16);box-shadow:0 26px 70px rgba(0,0,0,.65);transition:left .3s cubic-bezier(.2,.8,.2,1),top .3s cubic-bezier(.2,.8,.2,1)}
+#tourCard .tc-k{font:800 10.5px/1 var(--font);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+#tourCard h3{font-size:18.5px;margin:9px 0 6px;line-height:1.25}
+#tourCard p{font-size:13.5px;line-height:1.55;opacity:.82}
+#tourCard .tc-b{display:flex;gap:8px;align-items:center;margin-top:16px;flex-wrap:wrap}
+#tourCard .tc-b .tc-sp{flex:1;font-size:11.5px;opacity:.5;text-align:center;white-space:nowrap}
+#tourCard .tc-b button{padding:10px 15px;border-radius:99px;background:rgba(255,255,255,.12);font-weight:700;font-size:13px}
+#tourCard .tc-b button.pri{background:var(--accent);color:#000}
+#tourCard .tc-b button:disabled{opacity:.3}
+@media(max-width:520px){#tourCard{width:calc(100vw - 24px)}}
+/* ───────── simple mode ───────── */
+body.simple #vig,body.simple #cons{display:none!important}
+body.simple #bg .bgl{opacity:.5}
+body.simple .qrow,body.simple #weather,body.simple .card2,body.simple .sx-card{background:rgba(12,13,19,.86);backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid rgba(255,255,255,.13)}
+body.simple #art.spin{animation:none!important}
+body.simple #panel{width:min(460px,100vw);background:#0b0c12}
+body.simple #pbody{font-size:14.5px}
+body.simple summary{font-size:13px;padding:15px 0}
+body.simple .row{min-height:48px;padding:10px 0}
+body.simple .row label{opacity:.96;font-size:14px;line-height:1.35}
+body.simple .row input[type=text],body.simple .row select,body.simple #search{font-size:14px;padding:11px 12px;min-width:170px}
+body.simple .row input[type=range]{width:150px;height:30px}
+body.simple .sw{width:50px;height:30px}body.simple .sw i::after{width:24px;height:24px}body.simple .sw input:checked+i::after{transform:translateX(20px)}
+body.simple .btn{font-size:14px;padding:12px 16px}
+body.simple .ib{width:48px;height:48px}body.simple #dock .ib{width:50px;height:50px}body.simple #btnPlay{width:58px!important;height:58px!important}
+body.simple .tab{font-size:13px;padding:9px 14px}
+body.simple .chip{font-size:13px;padding:9px 14px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+/* ───────── local music ───────── */
+.lrow{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid rgba(255,255,255,.07);cursor:pointer;border-radius:10px}
+.lrow:hover{background:rgba(255,255,255,.06)}
+.lrow img{width:42px;height:42px;border-radius:9px;object-fit:cover;background:#1d1e25;flex:none}
+.lrow .lt{flex:1;min-width:0}
+.lrow b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow span{display:block;font-size:11.5px;opacity:.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow .x{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.08);flex:none;font-size:17px;opacity:.6}
+.lrow .x:hover{opacity:1;background:rgba(255,90,90,.35)}
+.set-top{margin:4px 0 10px;padding:2px 0 10px;border-bottom:1px solid rgba(255,255,255,.08)}
+.set-top .row label{font-size:14px!important;opacity:.95}
 </style>
 </head>
 <body>
@@ -561,15 +605,16 @@ body.scn #stage,body.scn #kin,body.scn #cons{display:none!important}
 <div id="spnav" class="ui"></div>
 
 <div id="welcome"><div class="wcard">
-  <img src="icons/icon.svg" alt="" width="64" height="64" style="display:block;border-radius:16px;margin-bottom:14px"><h1>AURA<em>.</em></h1>
-  <p>A full-screen vinyl now-playing display for Spotify. Sign in once and AURA plays the music right here in the browser — no Spotify app needed (Spotify Premium required).</p>
+  <img src="icon.svg" alt="" width="64" height="64" style="display:block;border-radius:16px;margin-bottom:14px"><h1>AURA<em>.</em></h1>
+  <p>A full-screen vinyl now-playing display. AURA plays the music <b>itself</b> — from this device’s own files, or from Spotify with no Spotify app open (Premium required). Sign in once, or start with your own music below.</p>
   <ol>
     <li>Open <b>developer.spotify.com/dashboard</b> → <b>Create app</b> and tick both <b>“Web API”</b> and <b>“Web Playback SDK”</b>.</li>
     <li>Add this exact Redirect URI: <span class="code" id="wRedirect"></span></li>
     <li>Paste your app’s <b>Client ID</b> below (no secret needed).</li>
   </ol>
   <input id="wClient" type="text" placeholder="Spotify Client ID" spellcheck="false" autocomplete="off">
-  <div class="acts"><button class="btn pri" id="wConnect">Sign in with Spotify</button><button class="btn" id="wDemo">Try demo mode</button><button class="btn" id="wCopy">Copy redirect URI</button></div>
+  <div class="acts"><button class="btn pri" id="wConnect">Sign in with Spotify</button><button class="btn" id="wLocal">Play music from this device</button><button class="btn" id="wDemo">Try demo mode</button><button class="btn" id="wCopy">Copy redirect URI</button></div>
+  <p class="note" style="margin-top:14px">No account? <b>Play music from this device</b> needs nothing else: add your own songs and AURA plays them with lyrics, fully offline. Once you’re in, a short tour shows you around — and you can replay it any time with the <b>?</b> button.</p>
 </div></div>
 
 <div id="toolbar" class="ui">
@@ -580,6 +625,7 @@ body.scn #stage,body.scn #kin,body.scn #cons{display:none!important}
   <button class="ib" id="tbSpace" title="Spatial view (V)"><svg class="st" viewBox="0 0 24 24"><path d="M12 2.5 20 7v10l-8 4.5L4 17V7zM4 7l8 4.5L20 7M12 11.5v10"/></svg></button>
   <button class="ib" id="tbEdit" title="Edit layout (E)"><svg class="st" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M12 2l-3 3M12 2l3 3M12 22l-3-3M12 22l3-3M2 12l3-3M2 12l3 3M22 12l-3-3M22 12l-3 3"/></svg></button>
   <button class="ib" id="tbFs" title="Fullscreen (F)"><svg class="st" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button class="ib" id="tbTour" title="Take the tour (H)"><svg class="st" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.3a2.9 2.9 0 1 1 4 2.7c-.9.5-1.3 1.1-1.3 2"/><path d="M12 17h.01"/></svg></button>
   <button class="ib" id="tbSet" title="Settings (S)"><svg class="st" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></button>
 </div>
 <div id="dock" class="ui">
@@ -593,7 +639,8 @@ body.scn #stage,body.scn #kin,body.scn #cons{display:none!important}
 </div>
 <div id="tray" class="ui keep"><div id="chips"></div><div class="tr"><span id="selName" style="opacity:.7">Tap an element to select it</span><button class="btn" id="trMinus">−</button><button class="btn" id="trPlus">＋</button><button class="btn" id="trReset">Reset</button><button class="btn pri" id="trDone">Done</button></div></div>
 <aside id="panel"><header><h2 id="ptitle"></h2><button class="ib" id="pclose" style="background:none"><svg class="st" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div id="pbody"></div></aside>
-<div id="toast"></div>
+<div id="tour" role="dialog" aria-modal="true" aria-labelledby="tourTitle"><div id="tourSpot"></div><div id="tourCard"><div class="tc-k" id="tourStep">Quick tour</div><h3 id="tourTitle"></h3><p id="tourText"></p><div class="tc-b"><button class="btn" id="tourSkip">Skip</button><span class="tc-sp" id="tourCount"></span><button class="btn" id="tourPrev">Back</button><button class="btn pri" id="tourNext">Next</button></div></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (()=>{
@@ -653,7 +700,7 @@ const DEFAULTS={
   stimer:{show:false},sexam:{show:false},sprog:{show:false},stoday:{show:false},
   scene:'',scn:{led:'amber'},
   spatial:{on:false,shape:'ring',lyricStyle:'mix',auto:true,dwell:20,drift:true,panels:{player:true,lyrics:true,study:true,queue:true,clock:true}},
-  ui:{autoHide:true,idleSecs:4,pollMs:1500,browserPlayer:true,wakeLock:true,device:''},
+  ui:{autoHide:true,idleSecs:4,pollMs:1500,browserPlayer:true,wakeLock:true,device:'',simple:false,tourDone:false},
   widgets:{}
 };
 DEFAULTS.widgets=Object.fromEntries(WIDGETS.map(w=>{const q=PRESETS.orbit.pos[w]||EXTRA_POS[w];return[w,{x:q[0],y:q[1],s:q[2]}]}));
@@ -694,6 +741,7 @@ function apply(){
   const L=$('#lyr');L.classList.toggle('up',cfg.lyrics.upper);L.dataset.align=cfg.lyrics.align;
   $('#lyrics').style.textAlign=cfg.lyrics.align;
   sizeViz();updateAccent();applyBg();renderLyrics(true);renderQueue();applyExtras();tickClock();syncScene();syncSpatial();
+  document.body.classList.toggle('simple',!!cfg.ui.simple);
   document.title=S.track?`${S.track.name} · ${S.track.artists}`:'AURA';
 }
 /* background */
@@ -767,10 +815,10 @@ async function api(path,opt={},retry=true){
   if(!r.ok)throw Object.assign(new Error(j?.error?.message||('HTTP '+r.status)),{status:r.status,reason:j?.error?.reason});
   return j;
 }
-function logout(){tok=null;store.del('aura.tok');mode=null;stopSdk();setTrack(null);showWelcome()}
+function logout(){tok=null;store.del('aura.tok');if(mode==='local'){try{au.pause()}catch(e){}}mode=null;stopSdk();setTrack(null);showWelcome()}
 
 /* ───────── playback state ───────── */
-const pos=()=>S.track?clamp(S.progress+(S.playing?performance.now()-S.ts:0),0,S.track.dur||1e9):0;
+const pos=()=>{if(!S.track)return 0;if(mode==='local')return Math.max(0,au.currentTime*1000);return clamp(S.progress+(S.playing?performance.now()-S.ts:0),0,S.track.dur||1e9)};
 function applyState(st){
   const prev=S.track?.id??null;
   S.playing=!!st.playing;S.progress=st.progress||0;S.ts=performance.now();
@@ -849,6 +897,7 @@ function pollLoop(){clearTimeout(pollT);if(mode==='spotify'){pollSpotify().final
 const pollSoon=()=>{clearTimeout(pollT);pollT=setTimeout(pollLoop,350)};
 async function loadQueue(){
   if(mode==='demo'){S.queue=[1,2,3,4,5].map(n=>demoTrack(demo.i+n));renderQueue();return}
+  if(mode==='local'){S.queue=LM.order.slice(LM.i+1).map(id=>{const r=LM.tracks.find(t=>t.id===id);return r?localToTrack(r):null}).filter(Boolean);renderQueue();return}
   if(mode!=='spotify'||!S.track){S.queue=[];renderQueue();return}
   try{const q=await api('/me/player/queue');S.queue=(q?.queue||[]).slice(0,40).map(it=>({id:it.id,uri:it.uri,name:it.name,artists:(it.artists||[]).map(a=>a.name).join(', ')||it.show?.name||'',art:(it.album?.images||it.images||[]).slice(-1)[0]?.url||''}));renderQueue()}catch(e){S.queue=[];renderQueue()}
 }
@@ -865,6 +914,7 @@ function renderQueue(){
 }
 async function skipTo(i){
   if(mode==='demo'){demoGo(i+1);return}
+  if(mode==='local'){const id=S.queue[i]?.id,j=LM.order.indexOf(id);if(j>=0){LM.i=j;localStart()}return}
   toast('Skipping ahead…',1500);
   try{for(let k=0;k<=i;k++){await api('/me/player/next',{method:'POST'});await sleep(220)}}catch(e){toast(e.message)}
   pollSoon();
@@ -878,6 +928,7 @@ async function sp(method,path,body){try{await api(path,{method,body:body?JSON.st
 /* Play / pause. Flips the UI instantly, but undoes it if Spotify refuses, and when there is no active
    device it wakes / transfers to one (e.g. the idle Spotify app on an iPad) instead of just failing. */
 async function spToggle(){
+  useSpotify();
   const want=!S.playing,prev={playing:S.playing,progress:S.progress};
   S.progress=pos();S.playing=want;S.ts=performance.now();uiButtons();
   const revert=()=>{if(want){S.playing=prev.playing;S.progress=prev.progress;S.ts=performance.now();uiButtons()}};
@@ -893,15 +944,17 @@ async function spToggle(){
   }
 }
 const ctl={
-  toggle(){if(mode==='demo'){const p=S.track?pos():0;demo.playing=!demo.playing;demo.pos=p;demo.at=performance.now();demoTick();return}
+  toggle(){if(mode==='local'){if(!S.track||!au.src)return localPlayFrom(LM.tracks,0);if(au.paused)au.play().catch(()=>toast('Couldn’t start playback — try another file'));else au.pause();return}
+    if(!mode){if(LM.tracks.length)return localPlayFrom(LM.tracks,0);openLocalTab();toast('Add music to get started, or connect Spotify in Settings',4200);return}
+    if(mode==='demo'){const p=S.track?pos():0;demo.playing=!demo.playing;demo.pos=p;demo.at=performance.now();demoTick();return}
     if(onBrowser()){if(!S.track&&!S.playing){startDefault();return}sdk.togglePlay().catch(()=>{});return}
     spToggle()},
-  next(){if(mode==='demo')demoGo(1);else if(onBrowser())sdk.nextTrack();else sp('POST','/me/player/next')},
-  prev(){if(mode==='demo')return demoGo(pos()>3000?0:-1);if(onBrowser())return pos()>3000?ctl.seek(0):sdk.previousTrack();pos()>3000?ctl.seek(0):sp('POST','/me/player/previous')},
-  seek(ms){if(!S.track)return;if(mode==='demo'){demo.pos=ms;demo.at=performance.now();demoTick();return}if(onBrowser()){S.progress=ms;S.ts=performance.now();sdk.seek(Math.round(ms));return}S.progress=ms;S.ts=performance.now();sp('PUT','/me/player/seek?position_ms='+Math.round(ms))},
-  shuffle(){if(mode==='demo'){demo.shuffle=!demo.shuffle;return}S.shuffle=!S.shuffle;uiButtons();sp('PUT','/me/player/shuffle?state='+S.shuffle)},
-  repeat(){const n={off:'context',context:'track',track:'off'}[S.repeat||'off'];if(mode==='demo'){demo.repeat=n;return}S.repeat=n;uiButtons();sp('PUT','/me/player/repeat?state='+n)},
-  volume(v){S.volume=v;if(onBrowser()){sdk.setVolume(v/100);return}if(mode==='spotify')sp('PUT','/me/player/volume?volume_percent='+Math.round(v))}
+  next(){if(mode==='local'){localNext();return}if(mode==='demo')demoGo(1);else if(onBrowser())sdk.nextTrack();else sp('POST','/me/player/next')},
+  prev(){if(mode==='local'){if(pos()>3000){ctl.seek(0);return}localPrev();return}if(mode==='demo')return demoGo(pos()>3000?0:-1);if(onBrowser())return pos()>3000?ctl.seek(0):sdk.previousTrack();pos()>3000?ctl.seek(0):sp('POST','/me/player/previous')},
+  seek(ms){if(!S.track)return;if(mode==='local'){try{au.currentTime=Math.max(0,ms)/1000}catch(e){}S.progress=ms;S.ts=performance.now();return}if(mode==='demo'){demo.pos=ms;demo.at=performance.now();demoTick();return}if(onBrowser()){S.progress=ms;S.ts=performance.now();sdk.seek(Math.round(ms));return}S.progress=ms;S.ts=performance.now();sp('PUT','/me/player/seek?position_ms='+Math.round(ms))},
+  shuffle(){if(mode==='local'){S.shuffle=!S.shuffle;uiButtons();localRebuildOrder();toast(S.shuffle?'Shuffle on':'Shuffle off',1500);return}if(mode==='demo'){demo.shuffle=!demo.shuffle;return}S.shuffle=!S.shuffle;uiButtons();sp('PUT','/me/player/shuffle?state='+S.shuffle)},
+  repeat(){const n={off:'context',context:'track',track:'off'}[S.repeat||'off'];if(mode==='local'){S.repeat=n;uiButtons();toast(n==='context'?'Repeat all':n==='track'?'Repeat this song':'Repeat off',1600);return}if(mode==='demo'){demo.repeat=n;return}S.repeat=n;uiButtons();sp('PUT','/me/player/repeat?state='+n)},
+  volume(v){S.volume=v;if(mode==='local'){au.volume=clamp(v/100,0,1);return}if(onBrowser()){sdk.setVolume(v/100);return}if(mode==='spotify')sp('PUT','/me/player/volume?volume_percent='+Math.round(v))}
 };
 let devCache=[];
 async function getDevices(){const j=await api('/me/player/devices');devCache=j?.devices||[];return devCache}
@@ -923,6 +976,7 @@ async function startDefault(){
   }catch(e){spErr(e)}finally{startDefault.busy=false}
 }
 async function spPlay(body){
+  useSpotify();
   try{
     const d=await pickDevice();
     if(!d){toast(IOS?'No Spotify player found. Open the Spotify app on this iPad, play any song for a second, then come back and try again.':'No Spotify device found. Open Spotify on any device and try again.',8000);return false}
@@ -951,6 +1005,7 @@ function startSdk(){
     if(sdk)return;
     sdk=new Spotify.Player({name:'AURA Display',getOAuthToken:cb=>ensureToken().then(t=>cb(t.access),()=>{}),volume:S.volume/100});
     sdk.addListener('ready',async({device_id})=>{
+      if(mode==='local'){try{au.pause()}catch(e){}}
       clearTimeout(sdkTimer);sdkDev=device_id;sdkSet('ready');cfg.ui.device=device_id;save();
       try{sdk.activateElement()}catch(e){}
       try{
@@ -1312,7 +1367,7 @@ function frame(t){
   const p=pos();
   $('#pFill').style.width=(S.track?clamp(p/(S.track.dur||1),0,1)*100:0)+'%';
   const s=Math.floor(p/1000);if(s!==lastSec){lastSec=s;$('#pCur').textContent=fmt(p)}
-  updateLyrics(p);drawViz(t);drawCons(t);drawSpatial(t);drawKinetic(t);drawScene(t);drawBday(t);if(cfg.acl.show)drawAcl();if(cfg.spec.show)drawSpec(t);if(document.body.classList.contains('editing'))posHandles();
+  localTick();updateLyrics(p);drawViz(t);drawCons(t);drawSpatial(t);drawKinetic(t);drawScene(t);drawBday(t);if(cfg.acl.show)drawAcl();if(cfg.spec.show)drawSpec(t);if(document.body.classList.contains('editing'))posHandles();
 }
 
 /* ───────── library / devices panel ───────── */
@@ -1361,7 +1416,19 @@ function renderDetail(it){
   const list=h('div');let tracks=[];
   const ctxBody=(t)=>it.kind==='liked'?{uris:tracks.slice(Math.max(0,tracks.indexOf(t)),Math.max(0,tracks.indexOf(t))+100).map(x=>x.uri)}:{context_uri:it.uri,offset:{uri:t.uri}};
   const playAll=async sh=>{const body=it.kind==='liked'?{uris:tracks.slice(0,100).map(x=>x.uri)}:{context_uri:it.uri};const ok=await spPlay(body);if(ok){await sleep(700);await sp('PUT','/me/player/shuffle?state='+(sh?'true':'false'))}};
-  const acts=h('div','dacts');const b1=h('button','btn pri','▶  Play all'),b2=h('button','btn','Shuffle');b1.onclick=()=>playAll(false);b2.onclick=()=>playAll(true);acts.append(b1,b2);pbody.append(acts,list);
+  const acts=h('div','dacts');const b1=h('button','btn pri','▶  Play all'),b2=h('button','btn','Shuffle');b1.onclick=()=>playAll(false);b2.onclick=()=>playAll(true);
+  const b3=h('button','btn',PL.list.some(p=>p.uri&&p.uri===it.uri)?'✓ Saved offline':'⤓ Save offline');
+  b3.onclick=async()=>{
+    b3.disabled=true;b3.textContent='Saving…';
+    try{
+      const ts=tracks.length?tracks:await loadDetail(it);
+      const pl=await plSave(it,ts);
+      b3.textContent='✓ Saved offline';b3.disabled=false;
+      toast('Saved “'+pl.name+'” — '+plReady(pl)+' of '+pl.tracks.length+' songs ready, add the rest with audio files',6000);
+      PL.open=pl;libTab='saved';libDetail=null;buildLibrary();pbody.scrollTop=0;
+    }catch(e){b3.disabled=false;b3.textContent='⤓ Save offline';toast('Couldn’t save this playlist: '+e.message)}
+  };
+  acts.append(b1,b2,b3);pbody.append(acts,list);
   list.appendChild(h('p','note','Loading songs…'));
   loadDetail(it).then(ts=>{tracks=ts;list.textContent='';if(!ts.length)list.appendChild(h('p','note','No songs found.'));
     ts.forEach((t,i)=>list.appendChild(trackRow(t,i,tr=>spPlay(ctxBody(tr)),true)))})
@@ -1370,10 +1437,12 @@ function renderDetail(it){
 function buildLibrary(){
   if(libDetail)return renderDetail(libDetail);
   pbody.textContent='';
-  if(mode!=='spotify'){pbody.appendChild(h('p','note',mode==='demo'?'Library browsing needs a connected Spotify account. You’re in demo mode.':'Connect Spotify to browse your library.'));return}
   const tabs=h('div','tabs');
-  [['playlists','Playlists'],['albums','Albums'],['liked','Liked'],['recent','Recent'],['search','Search']].forEach(([k,l])=>{const b=h('button','tab'+(libTab===k?' on':''),l);b.onclick=()=>{libTab=k;buildLibrary()};tabs.appendChild(b)});
+  [['local','On this device'],['saved','Saved offline'],['playlists','Playlists'],['albums','Albums'],['liked','Liked'],['recent','Recent'],['search','Search']].forEach(([k,l])=>{const b=h('button','tab'+(libTab===k?' on':''),l);b.onclick=()=>{libDetail=null;PL.open=null;libTab=k;buildLibrary()};tabs.appendChild(b)});
   pbody.appendChild(tabs);
+  if(libTab==='local')return renderLocal();
+  if(libTab==='saved')return PL.open?renderSaved(PL.open):renderSavedList();
+  if(mode!=='spotify'){pbody.appendChild(h('p','note','Spotify isn’t connected, so playlists, albums and Liked Songs aren’t available. “On this device” works without any account — add your own files there. (Settings → Connection signs in to Spotify.)'));return}
   let q='';const out=h('div');
   const load=async()=>{out.textContent='';out.appendChild(h('p','note','Loading…'));
     try{const{cols,tracks}=await libItems(libTab,q);out.textContent='';
@@ -1387,7 +1456,10 @@ function buildLibrary(){
 }
 async function buildDevices(){
   pbody.textContent='';
-  if(mode!=='spotify'){pbody.appendChild(h('p','note','Connect Spotify first.'));return}
+  const lc=h('button','dev'+(mode==='local'?' on':''));lc.style.marginBottom='12px';
+  const lw=h('div');lw.append(h('b',null,'This device — local files'),h('span',null,mode==='local'?'Playing right here from AURA':'Music stored inside AURA. No Spotify, no account, works offline.'));
+  lc.appendChild(lw);lc.onclick=()=>openLocalTab();pbody.appendChild(lc);
+  if(mode!=='spotify'){pbody.appendChild(h('p','note','Spotify isn’t connected. Sign in from Settings → Connection to play from Spotify too — or keep using local files with nothing else needed.'));return}
   const bc=h('div','dev'+(sdkState==='ready'&&S.devId===sdkDev?' on':'')),bw=h('div');
   bw.append(h('b',null,'This browser (no Spotify app needed)'),h('span',null,({off:'Off',loading:'Starting…',ready:'Ready — audio plays right here',failed:'Unavailable'})[sdkState]+(sdkState==='failed'&&sdkMsg?' · '+sdkMsg:'')));bc.appendChild(bw);
   const bb=h('button','btn',sdkState==='ready'?'Play here':sdkState==='loading'?'…':'Enable');bb.style.marginLeft='auto';
@@ -1402,6 +1474,382 @@ async function buildDevices(){
       b.onclick=async()=>{cfg.ui.device=d.id;save();try{await api('/me/player',{method:'PUT',body:JSON.stringify({device_ids:[d.id],play:!!S.playing})});toast('Playing on '+d.name,2200);pollSoon()}catch(e){toast(e.message)}buildDevices()};list.appendChild(b)})}
   catch(e){list.textContent='';list.appendChild(h('p','note','Couldn’t load devices ('+e.message+')'))}
   const r=h('div','row');r.appendChild(rf);pbody.appendChild(r);
+}
+
+/* ───────── local music: AURA plays files itself, no Spotify needed ───────── */
+const LDB=(()=>{
+  let p=null;
+  const open=()=>p||(p=new Promise((res,rej)=>{if(!('indexedDB'in window))return rej(new Error('no db'));const r=indexedDB.open('aura.music',2);
+    r.onupgradeneeded=()=>{const db=r.result;if(!db.objectStoreNames.contains('tracks'))db.createObjectStore('tracks',{keyPath:'id'});if(!db.objectStoreNames.contains('playlists'))db.createObjectStore('playlists',{keyPath:'id'})};
+    r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+  const run=(storeName,txMode,fn)=>open().then(db=>new Promise((res,rej)=>{const tx=db.transaction(storeName,txMode),q=fn(tx.objectStore(storeName));tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>rej(tx.error)}));
+  return{
+    all:()=>run('tracks','readonly',st=>st.getAll()).then(rows=>(rows||[]).filter(Boolean).sort((a,b)=>(a.added||0)-(b.added||0))),
+    put:t=>run('tracks','readwrite',st=>st.put(t)),
+    del:id=>run('tracks','readwrite',st=>st.delete(id)),
+    clear:()=>run('tracks','readwrite',st=>st.clear()),
+    plAll:()=>run('playlists','readonly',st=>st.getAll()).then(rows=>(rows||[]).filter(Boolean).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0))),
+    plPut:p=>run('playlists','readwrite',st=>st.put(p)),
+    plDel:id=>run('playlists','readwrite',st=>st.delete(id))
+  };
+})();
+const au=new Audio();au.preload='metadata';
+const LM={tracks:[],order:[],i:-1,session:false};
+const localToTrack=r=>({id:r.id,uri:'local:'+r.id,name:r.name,artists:r.artist||'Unknown artist',album:r.album||'',art:r.art||'',dur:r.dur||0});
+function openLocalTab(){libTab='local';libDetail=null;openPanel('library')}
+function thumb(im,url){if(url){im.src=url;im.style.background=''}else{im.removeAttribute('src');im.style.background='linear-gradient(135deg,#2b2f42,#15161e)'}}
+function useSpotify(){if(mode==='local'){try{au.pause()}catch(e){}}if(mode!=='spotify'){mode='spotify';if(tok){startSdk();pollLoop()}}}
+function probeDur(file){return new Promise(res=>{const a=new Audio(),u=URL.createObjectURL(file);let done=false;
+  const fin=v=>{if(done)return;done=true;try{a.removeAttribute('src')}catch(e){}URL.revokeObjectURL(u);res(v)};
+  a.onloadedmetadata=()=>fin(Math.round((a.duration||0)*1000));a.onerror=()=>fin(0);setTimeout(()=>fin(Math.round((a.duration||0)*1000)),7000);a.src=u})}
+function id3parse(buf){
+  try{
+    const b=new Uint8Array(buf);
+    if(b.length<10||b[0]!==73||b[1]!==68||b[2]!==51)return null;
+    const ver=b[3],flags=b[5],size=((b[6]&127)<<21)|((b[7]&127)<<14)|((b[8]&127)<<7)|(b[9]&127);
+    let off=10;if(flags&0x40)off+=4+(((b[off]<<24)|(b[off+1]<<16)|(b[off+2]<<8)|b[off+3])||0);
+    const end=Math.min(b.length,10+size),out={};
+    const str=(enc,bytes)=>{
+      if(enc===1||enc===2){let s='';for(let i=0;i+1<bytes.length;i+=2){const c=bytes[i]|(bytes[i+1]<<8);if(!c)continue;s+=String.fromCharCode(c)}return s.replace(/[\uFEFF\u0000]/g,'').trim()}
+      try{return new TextDecoder(enc===3?'utf-8':'iso-8859-1').decode(bytes).replace(/[\u0000\uFEFF]/g,'').trim()}catch(e){return ''}
+    };
+    while(off+10<=end){
+      const id=String.fromCharCode(b[off],b[off+1],b[off+2],b[off+3]);
+      if(!/^[A-Z0-9]{4}$/.test(id))break;
+      let fsz=(b[off+4]<<24)|(b[off+5]<<16)|(b[off+6]<<8)|b[off+7];
+      if(ver>=4)fsz=((b[off+4]&127)<<21)|((b[off+5]&127)<<14)|((b[off+6]&127)<<7)|(b[off+7]&127);
+      const enc=b[off+10],d=off+10,len=Math.min(fsz,end-d);
+      if(len<=0)break;
+      if(id==='TIT2')out.title=str(enc,b.slice(d+1,d+len));
+      else if(id==='TPE1')out.artist=str(enc,b.slice(d+1,d+len));
+      else if(id==='TALB')out.album=str(enc,b.slice(d+1,d+len));
+      else if(id==='APIC'){
+        let p=d+1;while(p<d+len&&b[p])p++;
+        const mime=(()=>{try{return new TextDecoder('iso-8859-1').decode(b.slice(d+1,p)).toLowerCase()}catch(e){return ''}})();p++;
+        if(enc===1||enc===2){while(p+1<d+len&&!(b[p]===0&&b[p+1]===0))p+=2;p+=2}else{while(p<d+len&&b[p])p++;p++}
+        const data=b.slice(p,d+len);
+        if(data.length>1000&&data.length<4000000)out.artData={data,type:mime&&mime!=='image/jpeg'?mime:'image/jpeg'};
+      }
+      off=d+fsz;
+    }
+    return out;
+  }catch(e){return null}
+}
+async function localAdd(files,noPlay){
+  const list=[...files].filter(f=>/^audio\//.test(f.type||'')||/\.(mp3|m4a|aac|ogg|oga|opus|wav|flac|webm)$/i.test(f.name));
+  if(!list.length){toast('Pick audio files — mp3, m4a, wav, ogg or flac');return 0}
+  let ok=0;const firstIdx=LM.tracks.length;
+  for(const f of list){
+    try{
+      const tag=id3parse(await f.slice(0,Math.min(f.size,700000)).arrayBuffer())||{};
+      let name=tag.title||'',artist=tag.artist||'',album=tag.album||'';
+      if(!name){const base=f.name.replace(/\.[^.]+$/,'');const m=base.split(/\s+[-–—]\s+/);
+        if(m.length>1){artist=artist||m[0].trim();name=m.slice(1).join(' - ').trim()}else name=base}
+      let art='';
+      if(tag.artData){try{art=await readImg(new File([tag.artData.data],'cover.jpg',{type:tag.artData.type}),420)||''}catch(e){art=''}}
+      const dur=await probeDur(f);
+      const rec={id:'loc_'+uid(),name:name||f.name,artist:artist||'Unknown artist',album,art,dur,size:f.size,type:f.type||'audio/mpeg',added:Date.now(),file:f};
+      try{await LDB.put(rec)}catch(e){LM.session=true;toast('This browser can’t store files — it will play for this session only',5000)}
+      LM.tracks.push(rec);ok++;
+    }catch(e){toast('Couldn’t add '+f.name)}
+  }
+  try{await navigator.storage?.persist?.()}catch(e){}
+  if(ok)toast(ok+' song'+(ok===1?'':'s')+' added — stored on this device',3200);
+  if(ok&&!noPlay&&(!S.track||mode==='demo'))localPlayFrom(LM.tracks,firstIdx);
+  return ok;
+}
+async function localLoad(){try{LM.tracks=await LDB.all()}catch(e){}return LM.tracks}
+function shuffledIds(ids,first){
+  const keep=ids[first],rest=ids.filter((_,k)=>k!==first);
+  for(let k=rest.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[rest[k],rest[j]]=[rest[j],rest[k]]}
+  return keep?[keep,...rest]:rest;
+}
+function localPlayFrom(list,i){
+  if(!list||!list.length){openLocalTab();toast('Add some music first — “Add music from this device”',4200);return}
+  const ids=list.map(t=>t.id);
+  if(S.shuffle){LM.order=shuffledIds(ids,i);LM.i=0}else{LM.order=ids;LM.i=i}
+  localStart();
+}
+function localStart(){
+  const rec=LM.tracks.find(t=>t.id===LM.order[LM.i]);
+  if(!rec){toast('That song is no longer on this device');return}
+  if(mode!=='local'){mode='local';clearTimeout(pollT);try{sdk?.pause?.()}catch(e){}}
+  if(au.dataset.url){try{URL.revokeObjectURL(au.dataset.url)}catch(e){}}
+  const url=URL.createObjectURL(rec.file);au.dataset.url=url;au.src=url;au.volume=clamp(S.volume/100,0,1);
+  try{au.currentTime=0}catch(e){}
+  S.track=null;S.progress=0;S.ts=performance.now();setTrack(localToTrack(rec));S.playing=true;uiButtons();
+  au.play().then(()=>{S.playing=true;uiButtons()}).catch(()=>{S.playing=false;uiButtons();toast('Press play to start the music',3000)});
+  if(panelKind==='library')buildLibrary();
+}
+function localNext(auto){
+  if(!LM.order.length)return;
+  if(auto&&S.repeat==='track'){au.currentTime=0;au.play().catch(()=>{});return}
+  let i=LM.i+1;
+  if(i>=LM.order.length){if(auto&&S.repeat!=='context'){au.pause();S.playing=false;uiButtons();return}i=0}
+  LM.i=i;localStart();
+}
+function localPrev(){if(!LM.order.length)return;LM.i=(LM.i-1+LM.order.length)%LM.order.length;localStart()}
+function localRebuildOrder(){
+  const cur=LM.order[LM.i];
+  let ids=LM.tracks.map(t=>t.id);
+  if(S.shuffle&&cur){ids=shuffledIds(ids,Math.max(0,ids.indexOf(cur)))}
+  LM.order=ids;LM.i=cur?Math.max(0,ids.indexOf(cur)):0;
+  if(mode==='local')loadQueue();
+}
+au.addEventListener('ended',()=>localNext(true));
+au.addEventListener('play',()=>{if(mode==='local'){S.playing=true;S.ts=performance.now();uiButtons()}});
+au.addEventListener('pause',()=>{if(mode==='local'){S.playing=false;uiButtons()}});
+au.addEventListener('error',()=>{if(mode==='local'&&S.track)toast('This browser can’t play that file — try mp3 or m4a',5000)});
+function localTick(){
+  if(mode!=='local'||!S.track)return;
+  if(!au.paused)S.progress=Math.max(0,au.currentTime*1000);
+  const d=au.duration;if(d&&isFinite(d)&&Math.abs((S.track.dur||0)-Math.round(d*1000))>900){S.track.dur=Math.round(d*1000);$('#pDur').textContent=fmt(S.track.dur)}
+  if(S.playing!==!au.paused){S.playing=!au.paused;uiButtons()}
+}
+function renderLocal(){
+  const out=h('div');
+  const add=h('button','btn pri','＋  Add music from this device');add.style.cssText='width:100%;padding:14px;font-size:14px';
+  const fi=h('input');fi.type='file';fi.accept='audio/*,.mp3,.m4a,.aac,.ogg,.oga,.opus,.wav,.flac';fi.multiple=true;fi.hidden=true;
+  fi.onchange=async()=>{
+    if(fi.files&&fi.files.length){add.disabled=true;add.textContent='Adding…';await localAdd(fi.files);fi.value='';if(panelKind==='library')buildLibrary()}
+  };
+  add.onclick=()=>fi.click();
+  out.append(add,fi);
+  out.appendChild(h('p','note',LM.session?'This browser wouldn’t save the files, so they play until you close the tab.':'The songs are copied into this browser on this device — nothing is uploaded, and AURA plays them itself. No Spotify account, app or internet needed.'));
+  if(!LM.tracks.length){out.appendChild(h('p','note','No music yet. Add a few songs above — mp3, m4a, wav, ogg and flac all work, and AURA looks up lyrics for them too.'));pbody.appendChild(out);return}
+  const acts=h('div','dacts');
+  const pa=h('button','btn pri','▶  Play all'),sh=h('button','btn','Shuffle');
+  pa.onclick=()=>{S.shuffle=false;uiButtons();localPlayFrom(LM.tracks,0)};
+  sh.onclick=()=>{S.shuffle=true;uiButtons();localPlayFrom(LM.tracks,0)};
+  acts.append(pa,sh);
+  const cl=h('button','btn','Clear all');cl.style.marginLeft='auto';
+  cl.onclick=async()=>{if(!confirm('Remove all '+LM.tracks.length+' songs from this device?'))return;try{await LDB.clear()}catch(e){}LM.tracks=[];LM.order=[];LM.i=-1;
+    if(mode==='local'){try{au.pause()}catch(e){}au.removeAttribute('src');S.track=null;S.playing=false;setTrack(null);uiButtons()}buildLibrary()};
+  acts.appendChild(cl);out.appendChild(acts);
+  out.appendChild(h('div','sec',LM.tracks.length+' song'+(LM.tracks.length===1?'':'s')+' on this device'));
+  const list=h('div');
+  LM.tracks.forEach((r,i)=>{
+    const row=h('div','lrow');row.title='Play '+r.name;
+    const im=h('img');thumb(im,r.art);im.alt='';im.loading='lazy';
+    const t=h('div','lt');t.append(h('b',null,r.name),h('span',null,(r.artist||'Unknown artist')+(r.album?' · '+r.album:'')));
+    const d=h('span',null,r.dur?fmt(r.dur):'');d.style.cssText='font-size:11px;opacity:.5;flex:none;font-variant-numeric:tabular-nums';
+    const x=h('button','x','×');x.title='Remove from this device';
+    x.onclick=async e=>{e.stopPropagation();try{await LDB.del(r.id)}catch(err){}
+      LM.tracks=LM.tracks.filter(o=>o.id!==r.id);LM.order=LM.order.filter(id=>id!==r.id);
+      if(S.track&&S.track.id===r.id){try{au.pause()}catch(err){}S.playing=false;setTrack(null)}
+      plDropAudio(r.id);
+      buildLibrary();toast('Removed '+r.name)};
+    row.append(im,t,d,x);row.onclick=()=>localPlayFrom(LM.tracks,i);list.appendChild(row);
+  });
+  out.appendChild(list);pbody.appendChild(out);
+}
+
+/* ───────── saved playlists: a Spotify playlist kept on the device, played from local audio ───────── */
+const PL={list:[],open:null};
+const pnorm=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+  .replace(/\s*[\(\[][^\)\]]*(feat|ft\.|remaster|version|edit|live|mono|stereo|deluxe|bonus|from|radio|mix)[^\)\]]*[\)\]]/g,'')
+  .replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim();
+function plMatchAudio(t,used){
+  const nt=pnorm(t.name),na=pnorm(t.artists);
+  if(nt.length<2)return null;
+  let best=null,bs=0;
+  for(const a of LM.tracks){
+    const title=pnorm(a.name),artist=pnorm(a.artist),f=pnorm(String(a.file?.name||'').replace(/\.[a-z0-9]+$/,''));
+    let s=0;
+    if(title===nt)s=100;else if(title&&(title.includes(nt)||nt.includes(title)))s=74;
+    if(s&&f&&(f.includes(nt)||nt.includes(f)))s+=6;
+    if(s&&artist&&na&&(na.includes(artist)||artist.includes(na)))s+=16;
+    const exact=s>=100&&!!(artist&&na&&(na.includes(artist)||artist.includes(na)));
+    if(used.has(a.id)&&!exact)continue;
+    if(s>bs){bs=s;best=a}
+  }
+  return bs>=70?best:null;
+}
+function plAutoMatch(pl){
+  const used=new Set(pl.tracks.map(t=>t.audioId).filter(Boolean));
+  let n=0;
+  for(const t of pl.tracks){
+    if(t.audioId&&LM.tracks.some(a=>a.id===t.audioId))continue;
+    const a=plMatchAudio(t,used);
+    if(a){t.audioId=a.id;used.add(a.id);n++}
+  }
+  return n;
+}
+async function imgData(url){
+  if(!url)return '';
+  if(/^data:/.test(url))return url;
+  try{const r=await fetch(url,{mode:'cors'});if(!r.ok)throw 0;const b=await r.blob();
+    const d=await readImg(new File([b],'art.jpg',{type:b.type||'image/jpeg'}),520);return d||url}catch(e){return url}
+}
+async function plSave(it,tracks){
+  const prev=PL.list.find(p=>p.uri&&p.uri===it.uri);
+  const pl={id:prev?prev.id:'pl_'+uid(),name:it.name||'Saved playlist',sub:it.sub||'Playlist',uri:it.uri||'',source:'spotify',savedAt:Date.now(),img:'',tracks:[]};
+  pl.img=await imgData(it.img);
+  const seen=new Set();
+  for(const t of tracks||[]){
+    const key=t.uri||t.name;if(!t.name||seen.has(key))continue;seen.add(key);
+    pl.tracks.push({uri:t.uri||'',name:t.name,artists:t.sub||'',dur:t.dur||0,art:pl.img,audioId:null});
+  }
+  plAutoMatch(pl);
+  try{await LDB.plPut(pl)}catch(e){toast('This browser couldn’t save the playlist (storage is full)')}
+  PL.list=PL.list.filter(p=>p.id!==pl.id);PL.list.unshift(pl);
+  return pl;
+}
+async function plLoad(){
+  try{PL.list=await LDB.plAll()}catch(e){PL.list=[]}
+  for(const pl of PL.list){
+    let ch=false;
+    for(const t of pl.tracks)if(t.audioId&&!LM.tracks.some(a=>a.id===t.audioId)){t.audioId=null;ch=true}
+    if(ch)try{await LDB.plPut(pl)}catch(e){}
+  }
+  return PL.list;
+}
+function plDropAudio(id){
+  for(const pl of PL.list){
+    let ch=false;
+    for(const t of pl.tracks)if(t.audioId===id){t.audioId=null;ch=true}
+    if(ch)LDB.plPut(pl).catch(()=>{});
+  }
+}
+function plReady(pl){return pl.tracks.filter(t=>t.audioId).length}
+function playSaved(pl,start=0){
+  const recs=[],map=[];
+  pl.tracks.forEach((t,i)=>{const a=t.audioId&&LM.tracks.find(x=>x.id===t.audioId);if(a){recs.push(a);map.push(i)}});
+  if(!recs.length){toast('Add the audio files for this playlist first',4200);return}
+  let k=map.indexOf(start);if(k<0)k=0;
+  localPlayFrom(recs,k);
+  toast('Playing “'+pl.name+'” from this device',2600);
+}
+function renderSavedList(){
+  const out=h('div');
+  out.appendChild(h('p','note','Playlists you saved from Spotify, kept on this device with their artwork and song order. They play from audio files stored here, so nothing needs Spotify to be open. Open one to add its files — they are matched to the songs automatically.'));
+  if(!PL.list.length){out.appendChild(h('p','note','Nothing saved yet. Open a Spotify playlist in Library → Playlists and press “⤓ Save offline”.'));pbody.appendChild(out);return}
+  const g=h('div','grid');
+  PL.list.forEach(pl=>{
+    const c=h('button','card');const im=h('img');thumb(im,pl.img);im.alt='';im.loading='lazy';
+    const r=plReady(pl);
+    c.append(im,h('b',null,pl.name),h('span',null,r+'/'+pl.tracks.length+' songs ready'));
+    c.onclick=()=>{PL.open=pl;buildLibrary();pbody.scrollTop=0};
+    g.appendChild(c);
+  });
+  out.appendChild(g);pbody.appendChild(out);
+}
+function renderSaved(pl){
+  pbody.textContent='';
+  const back=h('button','back','‹ Back');back.onclick=()=>{PL.open=null;buildLibrary()};pbody.appendChild(back);
+  const hd=h('div','dhead');const im=h('img');thumb(im,pl.img);im.alt='';const w=h('div');
+  const ready=plReady(pl);
+  w.append(h('b',null,pl.name),h('span',null,ready+' of '+pl.tracks.length+' songs have audio on this device'));hd.append(im,w);pbody.appendChild(hd);
+  const acts=h('div','dacts');
+  const pa=h('button','btn pri','▶  Play saved playlist');pa.onclick=()=>playSaved(pl,0);
+  const add=h('button','btn','＋ Add audio files');
+  const fi=h('input');fi.type='file';fi.accept='audio/*,.mp3,.m4a,.aac,.ogg,.oga,.opus,.wav,.flac';fi.multiple=true;fi.hidden=true;
+  fi.onchange=async()=>{
+    if(!fi.files||!fi.files.length)return;
+    add.disabled=true;add.textContent='Adding…';
+    await localAdd(fi.files,true);
+    const n=plAutoMatch(pl);try{await LDB.plPut(pl)}catch(e){}
+    add.disabled=false;add.textContent='＋ Add audio files';fi.value='';
+    toast(n?n+' song'+(n===1?'':'s')+' matched to “'+pl.name+'”':'No automatic matches — use “Add file” on a song',4200);
+    if(panelKind==='library')renderSaved(pl);
+  };
+  add.onclick=()=>fi.click();
+  const rm=h('button','btn','Remove');rm.style.marginLeft='auto';
+  rm.onclick=async()=>{if(!confirm('Remove “'+pl.name+'” from saved playlists? Your audio files stay.'))return;try{await LDB.plDel(pl.id)}catch(e){}PL.list=PL.list.filter(p=>p.id!==pl.id);PL.open=null;buildLibrary()};
+  acts.append(pa,add,fi,rm);pbody.appendChild(acts);
+  pbody.appendChild(h('p','note','Spotify doesn’t let apps download its audio. AURA saves the playlist itself — artwork, order and every song — then plays it from files that live in this browser, offline. Add files once and they are matched by song and artist (file names like “Artist - Song.mp3” work best). Spotify Premium isn’t needed to save or play this.'));
+  const list=h('div');
+  pl.tracks.forEach((t,i)=>{
+    const row=h('div','lrow');
+    const im2=h('img');thumb(im2,t.art||pl.img);im2.alt='';im2.loading='lazy';
+    const tt=h('div','lt');tt.append(h('b',null,t.name),h('span',null,t.artists||'Unknown artist'));
+    const d=h('span',null,t.dur?fmt(t.dur):'');d.style.cssText='font-size:11px;opacity:.5;flex:none;font-variant-numeric:tabular-nums';
+    const b=h('button','btn',t.audioId?'✓ Ready':'Add file');b.style.cssText='padding:7px 10px;font-size:11.5px;flex:none';
+    if(t.audioId)b.style.background='color-mix(in srgb,var(--accent) 30%,transparent)';
+    const pick=h('input');pick.type='file';pick.accept='audio/*,.mp3,.m4a,.aac,.ogg,.oga,.opus,.wav,.flac';pick.hidden=true;
+    pick.onchange=async()=>{
+      if(!pick.files||!pick.files.length)return;
+      const before=LM.tracks.length;await localAdd(pick.files,true);
+      if(LM.tracks.length>before){t.audioId=LM.tracks[LM.tracks.length-1].id;try{await LDB.plPut(pl)}catch(e){}toast('“'+t.name+'” will play from this device',3000)}
+      else t.audioId=null;
+      if(panelKind==='library')renderSaved(pl);
+    };
+    b.onclick=e=>{e.stopPropagation();if(t.audioId)playSaved(pl,i);else pick.click()};
+    row.append(im2,tt,d,b,pick);
+    row.onclick=()=>{if(t.audioId)playSaved(pl,i);else toast('Add an audio file for this song first',3000)};
+    list.appendChild(row);
+  });
+  pbody.appendChild(list);
+}
+
+/* ───────── guided tour ───────── */
+const TOUR=[
+  {el:'#dock',t:'Playback lives here',d:'Play and pause, skip, shuffle, repeat, the sleep timer and volume. Keyboard: Space plays, N and P skip.'},
+  {el:'#tbLib',t:'Your library',d:'Playlists, albums, Liked Songs, recent tracks and search. “On this device” plays your own files, and “Saved offline” keeps Spotify playlists here so they play without Spotify.'},
+  {el:'#tbLyr',t:'Change how lyrics look',d:'Cycle between focus, full scroll, constellation stars and kinetic words. Or press Y.'},
+  {el:'#tbStudy',t:'Study tracker',d:'Days to your exam, a study timer, chapters and monthly minutes. Everything stays on this device — use Backup inside the panel to move it.'},
+  {el:'#tbSet',t:'Make it yours',d:'Themes, layouts, scenes, lyrics and behaviour. <b>Simple mode</b> at the top gives you bigger text and buttons with every option still available.'},
+  {el:'#tbSpace',t:'Spatial view',d:'Floating 3D panels the camera flies between — press V. Layout mode (E) lets you drag widgets around the classic layouts.'},
+  {el:'#tbTour',t:'Need this again?',d:'This ? button, H, or Settings → Help reopens the tour at any time. That’s everything — enjoy AURA.'}
+];
+let tourI=0,tourOn=false;
+function tourRect(sel){const e=sel?$(sel):null;if(!e)return null;const r=e.getBoundingClientRect();return r.width>8&&r.height>8?r:null}
+function placeTour(){
+  const step=TOUR[tourI],spot=$('#tourSpot'),card=$('#tourCard'),r=tourRect(step.el);
+  if(r){const pad=10;spot.style.display='block';spot.style.left=(r.left-pad)+'px';spot.style.top=(r.top-pad)+'px';spot.style.width=(r.width+pad*2)+'px';spot.style.height=(r.height+pad*2)+'px';spot.style.borderRadius=(r.width>220?'24px':'16px')}
+  else spot.style.display='none';
+  card.style.visibility='hidden';card.style.left='0px';card.style.top='0px';
+  const cw=card.offsetWidth,ch=card.offsetHeight,vw=innerWidth,vh=innerHeight;
+  let left,top;
+  if(r){left=clamp(r.left+r.width/2-cw/2,12,vw-cw-12);top=r.bottom+18;if(top+ch>vh-12)top=Math.max(12,r.top-ch-18)}
+  else{left=Math.max(12,(vw-cw)/2);top=Math.max(12,(vh-ch)/2)}
+  card.style.left=left+'px';card.style.top=top+'px';card.style.visibility='visible';
+}
+function showTourStep(){
+  const s=TOUR[tourI];
+  $('#tourTitle').textContent=s.t;
+  const txt=$('#tourText');txt.textContent='';
+  s.d.split(/(<b>|<\/b>)/).forEach(part=>{if(part==='<b>')txt.appendChild(document.createElement('b'));else if(part==='</b>'){}else{txt.appendChild(document.createTextNode(part))}});
+  $('#tourCount').textContent=(tourI+1)+' of '+TOUR.length;
+  $('#tourPrev').disabled=tourI===0;
+  $('#tourNext').textContent=tourI===TOUR.length-1?'Done':'Next';
+  placeTour();
+}
+function startTour(i=0){
+  if(tourOn)return;tourOn=true;tourI=clamp(i|0,0,TOUR.length-1);
+  if(document.body.classList.contains('editing'))setEdit(false);
+  closePanel();$('#tour').classList.add('on');showTourStep();
+  setTimeout(()=>{try{$('#tourNext').focus()}catch(e){}},80);
+}
+function endTour(done=true){
+  if(!tourOn)return;tourOn=false;$('#tour').classList.remove('on');
+  if(done&&!cfg.ui.tourDone){cfg.ui.tourDone=true;save()}
+}
+$('#tourNext').onclick=()=>{if(tourI>=TOUR.length-1)endTour();else{tourI++;showTourStep()}};
+$('#tourPrev').onclick=()=>{if(tourI>0){tourI--;showTourStep()}};
+$('#tourSkip').onclick=()=>endTour();
+addEventListener('resize',()=>{if(tourOn)placeTour()});
+function maybeTour(){if(cfg.ui.tourDone||tourOn)return;setTimeout(()=>{if(!tourOn&&!$('#welcome').classList.contains('show'))startTour()},1100)}
+
+/* ───────── simple mode ───────── */
+function setSimple(on){
+  cfg.ui.simple=!!on;
+  if(on){cfg.spatial.on=false;cfg.scene='';if(document.body.classList.contains('editing'))setEdit(false)}
+  save();apply();if(panelKind==='settings')buildSettings();
+  toast(on?'Simple mode on — bigger text, bigger buttons, less motion. Every option is still here.':'Simple mode off',4200);
+}
+function settingsTop(){
+  const w=h('div','set-top');
+  const r=h('div','row');const l=h('label',null,'Simple mode');
+  const sw=h('span','sw');sw.innerHTML='<input type="checkbox"><i></i>';
+  const inp=sw.firstChild;inp.checked=!!cfg.ui.simple;inp.setAttribute('aria-label','Simple mode');
+  inp.onchange=()=>setSimple(inp.checked);
+  r.append(l,sw);w.appendChild(r);
+  w.appendChild(h('p','note','Bigger text and controls, solid panels, no motion. Every setting stays exactly where it was, and you can switch it off any time.'));
+  const bt=h('button','btn','🧭  Take the tour again');
+  bt.onclick=()=>{closePanel();setTimeout(()=>startTour(),150)};
+  const rb=h('div','row');rb.appendChild(bt);w.appendChild(rb);
+  return w;
 }
 
 /* ───────── settings panel ───────── */
@@ -1506,6 +1954,10 @@ const SCHEMA=[
   {k:'ui.wakeLock',l:'Keep screen awake',type:'toggle'},
   {k:'ui.browserPlayer',l:'Play audio in this browser',type:'toggle'},
   {type:'note',l:'Turns this page into its own Spotify speaker — no Spotify app needed (Premium required). Works in desktop Chrome, Edge, Firefox and Safari. iPad/iPhone browsers may refuse it; AURA then falls back to the Spotify app automatically.'}]},
+ {t:'Help',items:[
+  {type:'btn',l:'🧭  Take the guided tour',fn:()=>{closePanel();setTimeout(()=>startTour(),150)}},
+  {type:'note',l:'Keys: Space play / pause · N next · P previous · ← → skip 10 seconds · Y lyrics view · L library · D devices · T study · S settings · E layout mode · V spatial view · F fullscreen · H or ? this tour · Esc close.'},
+  {type:'note',l:'Simple mode is the switch at the top of this panel. Local music lives in Library → On this device, so you can listen with no account and no Spotify app.'}]},
  {t:'Data',items:[
   {type:'btn',l:'Export settings',fn:exportCfg},{type:'importbtn'},
   {type:'btn',l:'Reset everything',fn:()=>{if(confirm('Reset all settings?')){const id=cfg.clientId;cfg=merge(DEFAULTS,{clientId:id});save();apply();buildSettings()}}}]}
@@ -1519,6 +1971,7 @@ function onChange(k){if(k==='img.size')cfg.img.w=cfg.img.h=cfg.img.size;save();a
   if(k==='clientId')$('#wClient').value=cfg.clientId}
 function buildSettings(){
   pbody.textContent='';
+  pbody.appendChild(settingsTop());
   for(const sec of SCHEMA){const d=document.createElement('details');if(sec.open)d.open=true;const sm=document.createElement('summary');sm.textContent=sec.t;d.appendChild(sm);
     for(const it of sec.items){
       if(it.type==='custom'){d.appendChild(it.build());continue}
@@ -1825,13 +2278,15 @@ $('#vol').oninput=e=>{volDrag=true;clearTimeout($('#vol')._t);$('#vol')._t=setTi
 $('#pBar').addEventListener('click',e=>{if(!S.track)return;const r=e.currentTarget.getBoundingClientRect();ctl.seek(clamp((e.clientX-r.left)/r.width,0,1)*S.track.dur)});
 $('#tbLib').onclick=()=>togglePanel('library');$('#tbDev').onclick=()=>togglePanel('devices');$('#tbLyr').onclick=()=>{const M=['focus','scroll','stars','kinetic'],N={focus:'Lyrics: focus',scroll:'Lyrics: full scroll',stars:'Lyrics: constellation ✦',kinetic:'Lyrics: kinetic words'};cfg.lyrics.mode=M[(M.indexOf(cfg.lyrics.mode)+1)%M.length];save();apply();toast(N[cfg.lyrics.mode],1500)};addEventListener('pointerdown',()=>{try{sdk?.activateElement?.()}catch(e){}},{passive:true});$('#tbSet').onclick=()=>togglePanel('settings');$('#tbStudy').onclick=()=>togglePanel('study');$('#tbStudy').classList.toggle('run',!!SD.timer.start);$('#pclose').onclick=closePanel;
 $('#tbEdit').onclick=()=>setEdit(!document.body.classList.contains('editing'));
+$('#tbTour').onclick=()=>startTour();
 const fs=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();$('#tbFs').onclick=fs;
-addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.ctrlKey)return;const k=e.key.toLowerCase();
+addEventListener('keydown',e=>{if(tourOn){if(e.key==='Escape')endTour();else if(e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();$('#tourNext').click()}else if(e.key==='ArrowLeft'){$('#tourPrev').click()}return}
+  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.ctrlKey)return;const k=e.key.toLowerCase();
   if(k===' '){e.preventDefault();ctl.toggle()}else if(k==='n')ctl.next();else if(k==='p')ctl.prev();else if(k==='f')fs();else if(k==='e')setEdit(!document.body.classList.contains('editing'));
-  else if(k==='s')togglePanel('settings');else if(k==='l')togglePanel('library');else if(k==='d')togglePanel('devices');else if(k==='t')togglePanel('study');else if(k==='y')$('#tbLyr').click();else if(k==='escape'){closePanel();setEdit(false)}
+  else if(k==='s')togglePanel('settings');else if(k==='l')togglePanel('library');else if(k==='d')togglePanel('devices');else if(k==='t')togglePanel('study');else if(k==='y')$('#tbLyr').click();else if(k==='h'||k==='?'||k==='/')startTour();else if(k==='escape'){closePanel();setEdit(false)}
   else if(k==='arrowright')ctl.seek(pos()+10000);else if(k==='arrowleft')ctl.seek(Math.max(0,pos()-10000))});
 /* idle */
-let idleT;function wakeUI(){document.body.classList.remove('idle');clearTimeout(idleT);if(cfg.ui.autoHide)idleT=setTimeout(()=>{if(!panelKind&&!document.body.classList.contains('editing'))document.body.classList.add('idle')},cfg.ui.idleSecs*1000)}
+let idleT;function wakeUI(){document.body.classList.remove('idle');clearTimeout(idleT);if(cfg.ui.autoHide)idleT=setTimeout(()=>{if(!panelKind&&!tourOn&&!document.body.classList.contains('editing'))document.body.classList.add('idle')},cfg.ui.idleSecs*1000)}
 ['mousemove','pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,wakeUI,{passive:true}));
 /* wake lock */
 let wl=null;async function wake(){try{if(cfg.ui.wakeLock&&'wakeLock'in navigator&&!wl&&document.visibilityState==='visible'){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}else if(!cfg.ui.wakeLock&&wl){wl.release();wl=null}}catch(e){}}
@@ -1842,10 +2297,11 @@ addEventListener('resize',()=>sizeViz());
 function showWelcome(){$('#welcome').classList.add('show');$('#wRedirect').textContent=redirectUri();$('#wClient').value=cfg.clientId}
 $('#wClient').oninput=e=>{cfg.clientId=e.target.value.trim();save()};
 $('#wConnect').onclick=login;$('#wDemo').onclick=()=>startDemo();
+$('#wLocal').onclick=()=>{$('#welcome').classList.remove('show');openLocalTab();maybeTour()};
 $('#wCopy').onclick=()=>{navigator.clipboard?.writeText(redirectUri()).then(()=>toast('Redirect URI copied'),()=>toast('Copy it manually'))};
-function startDemo(){mode='demo';$('#welcome').classList.remove('show');demo.pos=0;demo.at=performance.now();demo.playing=true;S.track=null;demoTick();loadQueue();clearInterval(startDemo.t);startDemo.t=setInterval(demoTick,300);if(panelKind==='settings')buildSettings()}
+function startDemo(){if(mode==='local'){try{au.pause()}catch(e){}}mode='demo';$('#welcome').classList.remove('show');demo.pos=0;demo.at=performance.now();demo.playing=true;S.track=null;demoTick();loadQueue();clearInterval(startDemo.t);startDemo.t=setInterval(demoTick,300);if(panelKind==='settings')buildSettings();maybeTour()}
 async function fillName(){if(cfg.greet.name)return;try{const me=await api('/me');if(me?.display_name&&!cfg.greet.name){cfg.greet.name=me.display_name.split(' ')[0];save();tickExtras();if(panelKind==='settings')buildSettings()}}catch(e){}}
-function startSpotify(){mode='spotify';fillName();clearInterval(startDemo.t);$('#welcome').classList.remove('show');pollLoop();startSdk();wake()}
+function startSpotify(){mode='spotify';fillName();clearInterval(startDemo.t);$('#welcome').classList.remove('show');pollLoop();startSdk();wake();maybeTour()}
 
 /* ───────── spatial layout: floating 3D panels, camera flies between them ───────── */
 const SPP=1100; // must match CSS perspective
@@ -2031,7 +2487,7 @@ SPE.addEventListener('click',e=>{
   else if(a==='timer'){stToggle();spStudy()}
   else if(a==='seek'&&S.track)ctl.seek(clamp(e.offsetX/b.offsetWidth,0,1)*S.track.dur);
 });
-addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.ctrlKey)return;const k=e.key;
+addEventListener('keydown',e=>{if(tourOn)return;if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.ctrlKey)return;const k=e.key;
   if(k==='v'||k==='V'){$('#tbSpace').click()}
   else if(cfg.spatial.on&&(k==='['||k===']'||k===','||k==='.'))spStep(k==='['||k===','?-1:1)});
 $('#tbSpace').onclick=()=>{cfg.scene='';cfg.spatial.on=!cfg.spatial.on;save();apply();toast(cfg.spatial.on?'Spatial view — tap a panel, swipe or press [ ] to fly between them':'Spatial view off',3200)};
@@ -2497,12 +2953,15 @@ SCN.rain={
 
 /* boot */
 (async()=>{
-  apply();wakeUI();requestAnimationFrame(frame);loadWeather();
+  apply();wakeUI();requestAnimationFrame(frame);loadWeather();await localLoad();await plLoad();
+  $$('[title]').forEach(b=>{if(!b.getAttribute('aria-label'))b.setAttribute('aria-label',b.getAttribute('title'))});
   if(await handleCallback())startSpotify();
   else if(tok&&cfg.clientId)startSpotify();
   else showWelcome();
   if(location.hash==='#demo')startDemo();
-  window.__aura={apply,cfg:()=>cfg,startDemo,applyPreset,setEdit,openPanel,S:()=>S};
+  setTimeout(maybeTour,600);
+  window.__aura={apply,cfg:()=>cfg,startDemo,applyPreset,setEdit,openPanel,startTour,S:()=>S,
+    offline:{save:plSave,list:()=>PL.list,play:playSaved,match:plAutoMatch,ready:plReady}};
 })();
 })();
 </script>
