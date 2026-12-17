@@ -502,13 +502,13 @@ body.scn #stage,body.scn #kin,body.scn #cons{display:none!important}
   position:fixed;left:0;top:0;z-index:50;width:var(--au);height:calc(var(--au)*1.0833);pointer-events:none;display:none;transform-origin:50% 100%;will-change:transform}
 #auri.on{display:block}
 #auri .au-flip{position:absolute;inset:0;will-change:transform}
-#auri svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.28))}
+#auri svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.38))}
 #auri .au-hit{position:absolute;left:6%;right:6%;top:14%;bottom:0;pointer-events:auto;cursor:grab;touch-action:none;border-radius:48% 48% 40% 40%;outline:none;-webkit-tap-highlight-color:transparent}
 #auri .au-hit:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--accent)}
 #auri.drag .au-hit{cursor:grabbing}
 #auri [data-e]{display:none}
 #auri.e-open [data-e=open],#auri.e-happy [data-e=happy],#auri.e-sleep [data-e=sleep]{display:inline}
-#auri .au-badge{position:absolute;right:2%;top:-2%;width:26px;height:26px;border-radius:50%;background:#ff4d6d;color:#fff;font:800 15px/26px var(--font);text-align:center;box-shadow:0 4px 12px rgba(255,77,109,.55),0 0 0 2.5px #fff;animation:auBadge 1.3s ease-in-out infinite;pointer-events:none}
+#auri .au-badge{position:absolute;right:2%;top:-2%;width:26px;height:26px;border-radius:50%;background:#ff4d6d;color:#fff;font:800 15px/26px var(--font);text-align:center;box-shadow:0 4px 12px rgba(255,77,109,.5),0 0 0 2px rgba(8,9,14,.9);animation:auBadge 1.3s ease-in-out infinite;pointer-events:none}
 #auri .au-badge[hidden]{display:none}
 @keyframes auBadge{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.12)}}
 #auFx{position:fixed;inset:0;z-index:52;pointer-events:none;overflow:hidden}
@@ -519,22 +519,22 @@ body.scn #stage,body.scn #kin,body.scn #cons{display:none!important}
 #auBub{position:fixed;left:0;top:0;z-index:51;width:min(300px,calc(100vw - 20px));opacity:0;pointer-events:none;transition:opacity .2s;transform:translate(-999px,0);will-change:transform}
 #auBub.show{opacity:1}
 #auBub.show:not(.quip){pointer-events:auto}
-#auBub .bx{position:relative;padding:13px 14px 12px;border-radius:20px;background:rgba(255,255,255,.97);color:#1b1c26;font-family:var(--font);font-size:13.5px;line-height:1.38;box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 0 1.5px rgba(255,255,255,.7);transform-origin:var(--tx,50%) 100%}
+#auBub .bx{position:relative;padding:13px 14px 12px;border-radius:20px;background:rgba(10,11,16,.84);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);border:1px solid rgba(255,255,255,.11);color:#fff;font-family:var(--font);font-size:13.5px;line-height:1.38;box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 34px -10px color-mix(in srgb,var(--accent) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.07);transform-origin:var(--tx,50%) 100%}
 #auBub.pop .bx{animation:auPop .42s cubic-bezier(.2,1.5,.4,1)}
 @keyframes auPop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
-#auBub .tail{position:absolute;bottom:-7px;left:var(--tx,50%);width:16px;height:16px;margin-left:-8px;background:#fff;transform:rotate(45deg);border-radius:0 0 5px 0}
+#auBub .tail{position:absolute;bottom:-7px;left:var(--tx,50%);width:14px;height:14px;margin-left:-7px;background:#0d0e14;border:solid rgba(255,255,255,.11);border-width:0 1px 1px 0;transform:rotate(45deg);border-radius:0 0 4px 0}
 #auBub .bmsg{font-weight:800;font-size:14px;letter-spacing:.005em}
 #auBub.quip .bmsg{font-weight:700;text-align:center}
 #auBub.quip .bx{padding:10px 14px}
 #auBub.quip .bprev,#auBub.quip .bbtn{display:none}
-#auBub .bprev{display:flex;gap:10px;align-items:center;margin-top:10px;padding:8px 10px;border-radius:14px;background:rgba(20,22,35,.06)}
+#auBub .bprev{display:flex;gap:10px;align-items:center;margin-top:10px;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.06)}
 #auBub .pi{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:18px;flex:none;background:var(--c,#888)}
 #auBub .pt{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #auBub .pb{display:block;font-size:12px;opacity:.65;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 #auBub .bprev>div{min-width:0}
 #auBub .bbtn{display:flex;gap:8px;margin-top:10px}
-#auBub .bbtn button{flex:1;padding:9px 12px;border-radius:12px;font-weight:700;font-size:13px;background:rgba(20,22,35,.09);color:#1b1c26}
-#auBub .bbtn button.pri{background:var(--accent);color:#111;flex:1.5}
+#auBub .bbtn button{flex:1;padding:9px 12px;border-radius:12px;font-weight:700;font-size:13px;background:rgba(255,255,255,.1);color:#fff}#auBub .bbtn button:hover{background:rgba(255,255,255,.18)}
+#auBub .bbtn button.pri{background:var(--accent);color:#000;flex:1.5}#auBub .bbtn button.pri:hover{filter:brightness(1.1)}
 #auBub .bbtn button:active{transform:scale(.97)}
 /* bell + badge in the toolbar */
 #toolbar{flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 32px)}
@@ -3016,36 +3016,47 @@ function ntRemind(){
 /* ═════════ Auri: the walking companion ═════════ */
 const AU_PALETTE={pink:'#ff8fb1',mint:'#6ee7b7',sky:'#7ac7ff',lemon:'#ffd166',lavender:'#b9a2ff',coral:'#ff7a6b'};
 const AU_SVG=`<svg viewBox="0 0 120 130" aria-hidden="true">
-<defs><radialGradient id="auG" cx="36%" cy="24%" r="88%"><stop offset="0" style="stop-color:var(--au1)"/><stop offset="1" style="stop-color:var(--au2)"/></radialGradient>
-<radialGradient id="auSh"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
-<g id="auSd"><ellipse cx="60" cy="124" rx="38" ry="6" fill="url(#auSh)"/></g>
-<g id="auLL"><ellipse cx="42" cy="117" rx="12" ry="7.5" style="fill:var(--au3)"/></g>
-<g id="auLR"><ellipse cx="78" cy="117" rx="12" ry="7.5" style="fill:var(--au3)"/></g>
+<defs>
+<radialGradient id="auG" cx="36%" cy="22%" r="95%"><stop offset="0" style="stop-color:var(--au1)"/><stop offset=".55" style="stop-color:var(--au2)"/><stop offset="1" style="stop-color:var(--au3)"/></radialGradient>
+<radialGradient id="auRim" cx="50%" cy="56%" r="52%"><stop offset=".72" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".42"/></radialGradient>
+<radialGradient id="auGlG"><stop offset="0" style="stop-color:var(--au2)" stop-opacity=".55"/><stop offset=".55" style="stop-color:var(--au2)" stop-opacity=".16"/><stop offset="1" style="stop-color:var(--au2)" stop-opacity="0"/></radialGradient>
+<radialGradient id="auFl"><stop offset="0" style="stop-color:var(--au2)" stop-opacity=".55"/><stop offset="1" style="stop-color:var(--au2)" stop-opacity="0"/></radialGradient>
+<radialGradient id="auSh"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="auCup" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2d3b"/><stop offset="1" stop-color="#101119"/></linearGradient>
+</defs>
+<g id="auSd"><ellipse cx="60" cy="124" rx="54" ry="10" fill="url(#auFl)"/><ellipse cx="60" cy="124" rx="36" ry="5.5" fill="url(#auSh)"/></g>
+<g id="auLL"><ellipse cx="42" cy="117" rx="12" ry="7.5" style="fill:var(--au3)"/><ellipse cx="40" cy="114.5" rx="6" ry="2.6" fill="#fff" opacity=".16"/></g>
+<g id="auLR"><ellipse cx="78" cy="117" rx="12" ry="7.5" style="fill:var(--au3)"/><ellipse cx="76" cy="114.5" rx="6" ry="2.6" fill="#fff" opacity=".16"/></g>
 <g id="auB">
+ <ellipse id="auGl" cx="60" cy="78" rx="66" ry="64" fill="url(#auGlG)"/>
  <path d="M60 22C92 22 109 48 107 80C105 104 86 119 60 119C34 119 15 104 13 80C11 48 28 22 60 22Z" fill="url(#auG)"/>
- <ellipse cx="60" cy="110" rx="40" ry="9" style="fill:var(--au3)" opacity=".22"/>
- <ellipse cx="60" cy="97" rx="25" ry="15" fill="#fff" opacity=".15"/>
- <ellipse cx="40" cy="40" rx="13" ry="7" fill="#fff" opacity=".24" transform="rotate(-28 40 40)"/>
- <g id="auAL"><ellipse cx="13" cy="92" rx="8" ry="12.5" transform="rotate(14 13 92)" style="fill:var(--au2)"/><ellipse cx="13" cy="92" rx="8" ry="12.5" transform="rotate(14 13 92)" fill="#000" opacity=".06"/></g>
- <g id="auAR"><ellipse cx="107" cy="92" rx="8" ry="12.5" transform="rotate(-14 107 92)" style="fill:var(--au2)"/><ellipse cx="107" cy="92" rx="8" ry="12.5" transform="rotate(-14 107 92)" fill="#000" opacity=".06"/></g>
- <path d="M15 56C13 12 107 12 105 56" fill="none" stroke="#1c1d27" stroke-width="7" stroke-linecap="round"/>
- <rect x="5" y="49" width="19" height="30" rx="9.5" fill="#1c1d27"/><rect x="96" y="49" width="19" height="30" rx="9.5" fill="#1c1d27"/>
+ <path d="M60 22C92 22 109 48 107 80C105 104 86 119 60 119C34 119 15 104 13 80C11 48 28 22 60 22Z" fill="url(#auRim)"/>
+ <ellipse cx="60" cy="110" rx="40" ry="9" style="fill:var(--au3)" opacity=".25"/>
+ <ellipse cx="60" cy="99" rx="27" ry="14" style="fill:var(--au1)" opacity=".34"/>
+ <ellipse cx="40" cy="40" rx="14" ry="6.5" fill="#fff" opacity=".3" transform="rotate(-28 40 40)"/>
+ <circle cx="30" cy="52" r="2.2" fill="#fff" opacity=".42"/>
+ <g id="auAL"><ellipse cx="13" cy="92" rx="8" ry="12.5" transform="rotate(14 13 92)" style="fill:var(--au2)"/><ellipse cx="13" cy="92" rx="8" ry="12.5" transform="rotate(14 13 92)" fill="#000" opacity=".1"/></g>
+ <g id="auAR"><ellipse cx="107" cy="92" rx="8" ry="12.5" transform="rotate(-14 107 92)" style="fill:var(--au2)"/><ellipse cx="107" cy="92" rx="8" ry="12.5" transform="rotate(-14 107 92)" fill="#000" opacity=".1"/></g>
+ <path d="M15 56C13 12 107 12 105 56" fill="none" stroke="#15161f" stroke-width="7" stroke-linecap="round"/>
+ <path d="M18 52C18 18 102 18 102 52" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.5" stroke-linecap="round"/>
+ <rect x="5" y="49" width="19" height="30" rx="9.5" fill="url(#auCup)" stroke="#fff" stroke-opacity=".16"/><rect x="96" y="49" width="19" height="30" rx="9.5" fill="url(#auCup)" stroke="#fff" stroke-opacity=".16"/>
+ <rect x="7" y="51.5" width="14" height="25" rx="7" style="fill:var(--au1)" opacity=".2"/><rect x="99" y="51.5" width="14" height="25" rx="7" style="fill:var(--au1)" opacity=".2"/>
  <rect id="auCL" x="8.5" y="53" width="10" height="22" rx="5" style="fill:var(--au1)"/><rect id="auCR" x="101.5" y="53" width="10" height="22" rx="5" style="fill:var(--au1)"/>
- <ellipse cx="32" cy="80" rx="7.5" ry="4.6" fill="#ff7a9c" opacity=".5"/><ellipse cx="88" cy="80" rx="7.5" ry="4.6" fill="#ff7a9c" opacity=".5"/>
- <g id="auEL" transform="translate(46 67)"><g class="eo" data-e="open"><ellipse rx="6.6" ry="8.6" fill="#1d1e29"/><circle cx="-2.2" cy="-3.2" r="2.7" fill="#fff"/><circle cx="2.4" cy="3" r="1.3" fill="#fff" opacity=".8"/></g>
-  <path data-e="happy" d="M-7 3Q0 -8 7 3" fill="none" stroke="#1d1e29" stroke-width="3.4" stroke-linecap="round"/><path data-e="sleep" d="M-7 -1Q0 6 7 -1" fill="none" stroke="#1d1e29" stroke-width="3" stroke-linecap="round"/></g>
- <g id="auER" transform="translate(74 67)"><g class="eo" data-e="open"><ellipse rx="6.6" ry="8.6" fill="#1d1e29"/><circle cx="-2.2" cy="-3.2" r="2.7" fill="#fff"/><circle cx="2.4" cy="3" r="1.3" fill="#fff" opacity=".8"/></g>
-  <path data-e="happy" d="M-7 3Q0 -8 7 3" fill="none" stroke="#1d1e29" stroke-width="3.4" stroke-linecap="round"/><path data-e="sleep" d="M-7 -1Q0 6 7 -1" fill="none" stroke="#1d1e29" stroke-width="3" stroke-linecap="round"/></g>
+ <ellipse cx="32" cy="80" rx="7.5" ry="4.4" fill="#fff" opacity=".2"/><ellipse cx="88" cy="80" rx="7.5" ry="4.4" fill="#fff" opacity=".2"/>
+ <g id="auEL" transform="translate(46 67)"><g class="eo" data-e="open"><ellipse rx="6.6" ry="8.6" fill="#14151f"/><circle cx="-2.2" cy="-3.2" r="2.7" fill="#fff"/><circle cx="2.4" cy="3" r="1.3" fill="#fff" opacity=".8"/></g>
+  <path data-e="happy" d="M-7 3Q0 -8 7 3" fill="none" stroke="#14151f" stroke-width="3.4" stroke-linecap="round"/><path data-e="sleep" d="M-7 -1Q0 6 7 -1" fill="none" stroke="#14151f" stroke-width="3" stroke-linecap="round"/></g>
+ <g id="auER" transform="translate(74 67)"><g class="eo" data-e="open"><ellipse rx="6.6" ry="8.6" fill="#14151f"/><circle cx="-2.2" cy="-3.2" r="2.7" fill="#fff"/><circle cx="2.4" cy="3" r="1.3" fill="#fff" opacity=".8"/></g>
+  <path data-e="happy" d="M-7 3Q0 -8 7 3" fill="none" stroke="#14151f" stroke-width="3.4" stroke-linecap="round"/><path data-e="sleep" d="M-7 -1Q0 6 7 -1" fill="none" stroke="#14151f" stroke-width="3" stroke-linecap="round"/></g>
  <path id="auMo" d="M53 80Q60 88 67 80" fill="none" stroke="#2a1a22" stroke-width="3" stroke-linecap="round"/>
  <ellipse id="auTo" cx="60" cy="91" rx="5" ry="3" fill="#ff7a95" display="none"/>
- <path id="auSt" d="M100 8L102.6 16.4L111 19L102.6 21.6L100 30L97.4 21.6L89 19L97.4 16.4Z" fill="#fff" opacity=".95"/>
+ <g id="auSt"><ellipse cx="60" cy="9" rx="25" ry="6" fill="none" style="stroke:var(--au1)" stroke-opacity=".3" stroke-width="7"/><ellipse cx="60" cy="9" rx="25" ry="6" fill="none" stroke="#fff" stroke-opacity=".92" stroke-width="2.4"/></g>
 </g></svg>`;
 const AU_MO={smile:['M53 80Q60 88 67 80','none','#2a1a22',0],grin:['M50 78Q60 80 70 78Q69 97 60 97Q51 97 50 78Z','#3b1522','none',1],open:['M52 79Q60 80 68 79Q67 94 60 94Q53 94 52 79Z','#3b1522','none',1],o:['M56.8 82a3.2 4.2 0 1 0 6.4 0a3.2 4.2 0 1 0 -6.4 0Z','#3b1522','none',0],flat:['M55 82Q60 84 65 82','none','#2a1a22',0]};
 const AU_QUIPS=['Hehe, that tickles! 💕','Boop! 👉','Wheee~','I’m Auri! Nice to meet you ✨','Need anything? I’ll shout if something pops up 🔔','You’re doing great today 🌟','Water break? 💧','Sit up straight! 🪑','Tap me twice for a dance 💃','Drag me anywhere you like!'];
 const AU_QMUSIC=['This one’s a bop 🎶','♪ la la la ♪','Ooh, I love this part!','Turn it up! 🔊'];
 const AU_QSTUDY=['Focus mode — I’m cheering for you 📚','Deep breath. You’ve got this 💪','Tiny steps still count ✨'];
 const PET={el:null,vis:false,sz:96,x:-300,y:0,z:0,vz:0,dir:1,mode:'idle',t:0,dur:2,go:null,ph:0,sq:0,sv:0,look:[0,0],ptr:{x:-1,y:-1,t:0},bl:0,nb:2.5,eyeC:'',moC:'',happy:0,talk:0,spin:0,free:false,
-  ann:null,annShown:false,bub:null,bubOn:false,bubDirty:true,bh:90,bw:300,nextHop:2,drag:null,clk:0,lastAct:0,last:0,quipAt:0,noteAt:0,zAt:0,P:{}};
+  ann:null,annShown:false,bub:null,bubOn:false,bubDirty:true,bh:90,bw:300,nextHop:2,drag:null,clk:0,lastAct:0,last:0,quipAt:0,noteAt:0,zAt:0,escAt:0,P:{}};
 let petFX=null,petBub=null;
 function petInit(){
   const el=document.createElement('div');el.id='auri';
@@ -3055,7 +3066,7 @@ function petInit(){
   b.innerHTML='<div class="bx"><div class="bmsg" id="auMsg"></div><div class="bprev"><span class="pi" id="auPi"></span><div><span class="pt" id="auPt"></span><span class="pb" id="auPb"></span></div></div><div class="bbtn"><button type="button" class="pri" id="auOpen">Open</button><button type="button" id="auLater">Later</button></div><i class="tail"></i></div>';
   document.body.appendChild(b);petBub=b;
   const fx=document.createElement('div');fx.id='auFx';document.body.appendChild(fx);petFX=fx;
-  for(const[k,id]of Object.entries({sd:'auSd',ll:'auLL',lr:'auLR',b:'auB',al:'auAL',ar:'auAR',cl:'auCL',cr:'auCR',el:'auEL',er:'auER',mo:'auMo',to:'auTo',st:'auSt'}))PET.P[k]=el.querySelector('#'+id);
+  for(const[k,id]of Object.entries({sd:'auSd',ll:'auLL',lr:'auLR',b:'auB',al:'auAL',ar:'auAR',cl:'auCL',cr:'auCR',el:'auEL',er:'auER',mo:'auMo',to:'auTo',st:'auSt',gl:'auGl'}))PET.P[k]=el.querySelector('#'+id);
   PET.flip=el.querySelector('.au-flip');PET.eoL=PET.P.el.querySelector('.eo');PET.eoR=PET.P.er.querySelector('.eo');
   $('#auOpen').onclick=()=>petDismiss(true);$('#auLater').onclick=()=>petDismiss(false);
   const hit=el.querySelector('.au-hit'),P=PET;
@@ -3064,7 +3075,7 @@ function petInit(){
     if(!D.on&&Math.hypot(e.clientX-D.sx,e.clientY-D.sy)>7){D.on=true;P.mode='carried';P.go=null;P.free=false;P.vz=0;P.t=0;el.classList.add('drag')}
     if(D.on){P.x=clamp(e.clientX+D.ox,P.sz*.3,innerWidth-P.sz*.3);P.y=clamp(e.clientY+D.oy,P.sz*1.1,innerHeight-4)}});
   const up=e=>{const D=P.drag;if(!D||(e&&e.pointerId!==D.id))return;P.drag=null;el.classList.remove('drag');
-    if(D.on){P.mode=P.ann&&P.annShown?'talk':'idle';P.t=0;P.dur=1.6;P.nextHop=2;P.happy=.7}
+    if(D.on){P.mode=P.ann&&P.annShown?'talk':'idle';P.t=0;P.dur=1.6;P.nextHop=2;P.happy=.7;P.escAt=performance.now()+350}
     else{const now=performance.now();if(now-P.clk<380){P.clk=0;petDance()}else{P.clk=now;petClick()}}};
   hit.addEventListener('pointerup',up);hit.addEventListener('pointercancel',up);
   hit.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();petClick()}});
@@ -3073,8 +3084,112 @@ function petInit(){
   addEventListener('resize',()=>{P.bubDirty=true});
   P.quipAt=performance.now()+25000;
   petApply()}
+/* ═════════ Obstacle awareness: Auri looks at what's on screen and walks around it ═════════
+   Every ~200ms she re-reads the on-screen rectangles of the widgets, toolbar, dock, panels…
+   Each one is grown by her body size, so "feet standing outside the grown box" means "no part of
+   Auri overlaps it". That makes a coarse walkability grid; routes come from A* + line-of-sight
+   straightening, and are re-checked whenever something moves (dragging widgets, opening a panel…). */
+const NAV={rects:[],c:12,gw:0,gh:0,blk:null,key:'',at:0,ver:0,hw:0,bh:0,m:12,fx0:0,fx1:0,fy0:0,fy1:0};
+const NAV_SEL='#stage .w,#toolbar,#dock,#tray,#spnav,#bdAsk.on,#bday.on .bx,#welcome.show .wcard,#kin .kclk,#kin .knp';
+function navScan(force){
+  const now=performance.now();if(!force&&now-NAV.at<200)return;NAV.at=now;
+  const W=innerWidth,H=innerHeight,sz=PET.sz,rs=[];
+  const add=r=>{if(r.width>=8&&r.height>=8&&r.right>0&&r.bottom>0&&r.left<W&&r.top<H)rs.push([r.left,r.top,r.right,r.bottom])};
+  document.querySelectorAll(NAV_SEL).forEach(el=>add(el.getBoundingClientRect()));
+  if($('#panel').classList.contains('open')){const w=Math.min(400,W);rs.push([W-w,0,W,H])}
+  if(document.body.classList.contains('spatial'))document.querySelectorAll('#space .sp').forEach(el=>{if(+getComputedStyle(el).opacity>.85)add(el.getBoundingClientRect())});
+  const key=rs.map(r=>r.map(Math.round).join(',')).join('|')+'/'+W+'x'+H+'/'+sz;
+  if(key===NAV.key)return;
+  NAV.key=key;NAV.ver++;NAV.rects=rs;
+  const c=Math.max(10,Math.ceil(Math.sqrt(W*H/14000))),gw=Math.ceil(W/c),gh=Math.ceil(H/c),hw=sz*.42*1.05,bh=sz*.84*1.05,m=NAV.m;
+  Object.assign(NAV,{c,gw,gh,hw,bh,fx0:sz*.3,fx1:Math.max(sz*.31,W-sz*.3),fy0:sz*1.1,fy1:H-4});
+  const blk=new Uint8Array(gw*gh);
+  for(let iy=0;iy<gh;iy++){const y=(iy+.5)*c;for(let ix=0;ix<gw;ix++){const x=(ix+.5)*c;if(x<NAV.fx0||x>NAV.fx1||y<NAV.fy0||y>NAV.fy1)blk[iy*gw+ix]=1}}
+  for(const r of rs){
+    const l=r[0]-hw-m,rr=r[2]+hw+m,t=r[1]-m,b=r[3]+bh+m;   /* feet at y collide when the body (bh tall) reaches into the box */
+    const ix0=Math.max(0,Math.floor(l/c)),ix1=Math.min(gw-1,Math.floor(rr/c)),iy0=Math.max(0,Math.floor(t/c)),iy1=Math.min(gh-1,Math.floor(b/c));
+    for(let iy=iy0;iy<=iy1;iy++){const y=(iy+.5)*c;for(let ix=ix0;ix<=ix1;ix++){const x=(ix+.5)*c;if(x>l&&x<rr&&y>t&&y<b)blk[iy*gw+ix]=1}}}
+  NAV.blk=blk}
+const navCell=(x,y)=>clamp(Math.floor(y/NAV.c),0,NAV.gh-1)*NAV.gw+clamp(Math.floor(x/NAV.c),0,NAV.gw-1);
+const navCx=i=>((i%NAV.gw)+.5)*NAV.c,navCy=i=>(Math.floor(i/NAV.gw)+.5)*NAV.c;
+const navOff=(x,y)=>x<NAV.fx0-2||x>NAV.fx1+2||y<NAV.fy0-2||y>NAV.fy1+2;
+/* is Auri, standing with her feet at (x,y), actually overlapping something right now? */
+function navHit(x,y,m2){const hw=NAV.hw,bh=NAV.bh;m2=m2||0;for(const r of NAV.rects)if(x>r[0]-hw-m2&&x<r[2]+hw+m2&&y>r[1]-m2&&y<r[3]+bh+m2)return true;return false}
+function navNear(i){
+  const N=NAV,gw=N.gw,gh=N.gh,blk=N.blk;if(!blk[i])return i;
+  const cx=i%gw,cy=(i/gw)|0,R=Math.max(gw,gh);
+  for(let r=1;r<R;r++){let best=-1,bd=1e9;
+    for(let dy=-r;dy<=r;dy++){const y=cy+dy;if(y<0||y>=gh)continue;const edge=Math.abs(dy)===r;
+      for(let dx=-r;dx<=r;dx+=edge?1:2*r){const x=cx+dx;if(x<0||x>=gw)continue;const j=y*gw+x;if(!blk[j]){const d=dx*dx+dy*dy;if(d<bd){bd=d;best=j}}}}
+    if(best>=0)return best}
+  return -1}
+function navSnap(x,y){navScan();if(!NAV.blk)return{x,y};const i=navNear(navCell(x,y));return i<0?{x,y}:(NAV.blk[navCell(x,y)]?{x:navCx(i),y:navCy(i)}:{x,y})}
+function navLos(p,q){const d=Math.hypot(q.x-p.x,q.y-p.y),n=Math.ceil(d/(NAV.c*.45));for(let i=1;i<n;i++){const t=i/n;if(NAV.blk[navCell(p.x+(q.x-p.x)*t,p.y+(q.y-p.y)*t)])return false}return true}
+function navBox(box){const c=NAV.c;return box?[Math.ceil(box.x0/c-.5),Math.floor(box.x1/c-.5),Math.ceil(box.y0/c-.5),Math.floor(box.y1/c-.5)]:null}
+const navIn=(b,i)=>{const x=i%NAV.gw,y=(i/NAV.gw)|0;return x>=b[0]&&x<=b[1]&&y>=b[2]&&y<=b[3]};
+/* every free cell she can walk to from here (kept inside `box` when she starts inside it) */
+function navReach(sx,sy,box){
+  navScan();const N=NAV,gw=N.gw,gh=N.gh,blk=N.blk;if(!blk)return[];
+  const s=navNear(navCell(sx,sy));if(s<0)return[];
+  const b=navBox(box),restrict=b&&navIn(b,s),seen=new Uint8Array(gw*gh),q=[s],out=[];seen[s]=1;
+  for(let h=0;h<q.length;h++){const i=q[h];if(!b||navIn(b,i))out.push(i);
+    const x=i%gw,y=(i/gw)|0;
+    for(const[j,ok]of[[i-1,x>0],[i+1,x<gw-1],[i-gw,y>0],[i+gw,y<gh-1]])if(ok&&!seen[j]&&!blk[j]&&(!restrict||navIn(b,j))){seen[j]=1;q.push(j)}}
+  return out}
+const NAV_DX=[1,-1,0,0,1,1,-1,-1],NAV_DY=[0,0,1,-1,1,-1,1,-1];
+function navPath(sx,sy,tx,ty,box){
+  const N=NAV,gw=N.gw,gh=N.gh,blk=N.blk,n=gw*gh;
+  const sBlocked=!!blk[navCell(sx,sy)],s=navNear(navCell(sx,sy)),g=navNear(navCell(tx,ty));if(s<0||g<0)return null;
+  const b=navBox(box),restrict=b&&navIn(b,s),gx=g%gw,gy=(g/gw)|0;
+  const G=new Float32Array(n).fill(1e9),F=new Float32Array(n),par=new Int32Array(n).fill(-1),done=new Uint8Array(n),heap=[];
+  const hf=i=>{const dx=Math.abs((i%gw)-gx),dy=Math.abs(((i/gw)|0)-gy);return Math.max(dx,dy)+.414*Math.min(dx,dy)};
+  const push=i=>{heap.push(i);let k=heap.length-1;while(k>0){const p=(k-1)>>1;if(F[heap[p]]<=F[i])break;heap[k]=heap[p];k=p}heap[k]=i};
+  const pop=()=>{const top=heap[0],last=heap.pop();if(heap.length){let k=0;const L=heap.length;for(;;){let l=2*k+1;if(l>=L)break;if(l+1<L&&F[heap[l+1]]<F[heap[l]])l++;if(F[heap[l]]>=F[last])break;heap[k]=heap[l];k=l}heap[k]=last}return top};
+  G[s]=0;F[s]=hf(s);push(s);let best=s,bestH=hf(s),exact=false;
+  while(heap.length){
+    const i=pop();if(done[i])continue;done[i]=1;
+    if(i===g){exact=true;best=i;break}
+    const h=hf(i);if(h<bestH){bestH=h;best=i}
+    const x=i%gw,y=(i/gw)|0;
+    for(let d=0;d<8;d++){
+      const nx=x+NAV_DX[d],ny=y+NAV_DY[d];if(nx<0||ny<0||nx>=gw||ny>=gh)continue;
+      const j=ny*gw+nx;if(blk[j]||done[j]||(restrict&&!navIn(b,j)))continue;
+      if(d>=4&&(blk[y*gw+nx]||blk[ny*gw+x]))continue;          /* never cut a corner */
+      const ng=G[i]+(d<4?1:1.414);if(ng<G[j]){G[j]=ng;F[j]=ng+hf(j);par[j]=i;push(j)}}}
+  const cells=[];for(let i=best;i!==-1;i=par[i])cells.push(i);cells.reverse();
+  return{cells,exact,sBlocked}}
+/* route from (sx,sy) to (tx,ty): a short list of waypoints that never touch an obstacle */
+function petPlan(sx,sy,tx,ty,box){
+  navScan();const N=NAV,W=innerWidth,H=innerHeight;if(!N.blk)return null;
+  let ax=sx,ay=sy;const pre=[];
+  if(sx<0||sx>W||sy<0||sy>H){ax=clamp(sx,N.fx0,N.fx1);ay=clamp(sy,N.fy0,N.fy1);pre.push({x:ax,y:ay})}   /* walking in from off-screen */
+  const offT=tx<0||tx>W||ty<0||ty>H,gx=offT?clamp(tx,N.fx0,N.fx1):tx,gy=offT?clamp(ty,N.fy0,N.fy1):ty;
+  const r=navPath(ax,ay,gx,gy,box);if(!r)return null;
+  let pts=r.cells.map(i=>({x:navCx(i),y:navCy(i)})),lead=null;
+  if(r.sBlocked){lead=pts.shift();lead.esc=true}                  /* standing on something: step out first */
+  else pts.shift();
+  const here={x:ax,y:ay};
+  if(r.exact&&!N.blk[navCell(gx,gy)]){if(pts.length)pts[pts.length-1]={x:gx,y:gy};else pts.push({x:gx,y:gy})}
+  let chain=[lead||here,...pts],out=[],a=0;                         /* straighten: skip waypoints that have a clear line */
+  while(a<chain.length-1){let b=chain.length-1;while(b>a+1&&!navLos(chain[a],chain[b]))b--;out.push(chain[b]);a=b}
+  if(lead)out.unshift(lead);
+  const end=out.length?out[out.length-1]:here;
+  if(offT)out.push({x:tx,y:end.y,off:true});                        /* …and off the edge */
+  const fin=out.length?out[out.length-1]:{x:ax,y:ay};
+  return{pts:[...pre,...out],x:fin.x,y:fin.y,exact:r.exact}}
+function petPathOk(G){
+  const P=PET;if(!G.path||!NAV.blk)return true;
+  let a={x:P.x,y:P.y,off:navOff(P.x,P.y)};
+  if(!a.off&&navHit(P.x,P.y))return false;
+  for(let k=G.i;k<G.path.length;k++){const b=G.path[k];if(!a.off&&!b.off&&!b.esc&&!navOff(b.x,b.y)&&!navLos(a,b))return false;a=b}
+  return true}
+function petReplan(G){const P=PET,pl=petPlan(P.x,P.y,G.tx,G.ty,G.box);if(pl){G.path=pl.pts;G.i=0;G.x=pl.x;G.y=pl.y}}
 function petArea(){const W=innerWidth,H=innerHeight,m=PET.sz*.5+8;return{x0:m,x1:Math.max(m+1,W-m),y0:cfg.pet.area==='screen'?Math.max(H*.3,PET.sz*1.5):H*.82,y1:H-12}}
-function petPick(){const A=petArea();let x,y,i=0;do{x=A.x0+Math.random()*(A.x1-A.x0);y=A.y0+Math.random()*(A.y1-A.y0);i++}while(Math.hypot(x-PET.x,y-PET.y)<140&&i<8);return{x,y}}
+function petPick(){
+  const P=PET,cells=navReach(P.x,P.y,petArea());if(!cells.length)return null;
+  const far=cells.filter(i=>Math.hypot(navCx(i)-P.x,navCy(i)-P.y)>140),pool=far.length>4?far:cells,i=pool[(Math.random()*pool.length)|0];
+  if(Math.hypot(navCx(i)-P.x,navCy(i)-P.y)<40)return null;
+  return{x:navCx(i)+(Math.random()-.5)*NAV.c*.7,y:navCy(i)+(Math.random()-.5)*NAV.c*.7}}
 function petApply(){
   const P=PET;if(!P.el)return;const C=cfg.pet;
   P.sz=C.size;P.el.style.setProperty('--au',C.size+'px');P.el.style.setProperty('--pc',C.color==='auto'?'var(--accent)':(AU_PALETTE[C.color]||C.color));
@@ -3083,18 +3198,24 @@ function petApply(){
   else if(C.stay==='notify'&&P.vis&&!P.ann&&P.mode!=='carried'&&!(P.go&&P.go.leave))petLeave();
   nxApply();notifBadge()}
 function petSpawn(announce){
-  const P=PET,W=innerWidth,A=petArea(),side=Math.random()<.5?-1:1;
+  const P=PET,W=innerWidth,A=petArea();let side=Math.random()<.5?-1:1;
   P.vis=true;P.el.classList.add('on');P.z=0;P.vz=0;P.go=null;P.last=0;P.mode='idle';P.t=0;P.dur=1.5;
-  if(ntfRM.matches){P.x=A.x0+Math.random()*(A.x1-A.x0);P.y=A.y1;P.free=false;return}
-  P.x=side<0?-P.sz*.8:W+P.sz*.8;P.y=announce?A.y1:A.y0+Math.random()*(A.y1-A.y0);P.dir=-side;P.free=true;
-  if(!announce){const a=petPick();petWalkTo(a.x,a.y,false)}}
+  if(ntfRM.matches){const f=navSnap(A.x0+Math.random()*(A.x1-A.x0),A.y1);P.x=f.x;P.y=f.y;P.free=false;return}
+  const ey=announce?A.y1:A.y0+Math.random()*(A.y1-A.y0);navScan();
+  if(NAV.blk&&navHit(side<0?NAV.fx0:NAV.fx1,clamp(ey,NAV.fy0,NAV.fy1)))side=-side;   /* come in from a side that isn't covered by a panel */
+  P.x=side<0?-P.sz*.8:W+P.sz*.8;P.y=ey;P.dir=-side;P.free=true;
+  if(!announce){const a=petPick();if(a)petWalkTo(a.x,a.y,false,null,A);else{P.free=false;P.x=clamp(P.x,P.sz*.3,W-P.sz*.3)}}}
 function petHide(){const P=PET;P.vis=false;P.el.classList.remove('on');petBub.classList.remove('show');P.bubOn=false;notifBadge()}
 function petLeave(){
   const P=PET;if(!P.vis)return;if(ntfRM.matches)return petHide();
-  const W=innerWidth,side=P.x<W/2?-1:1;petWalkTo(side<0?-P.sz:W+P.sz,P.y,true,()=>{if(cfg.pet.stay==='notify'&&!P.ann)petHide()});P.go.leave=true;P.free=true}
-function petWalkTo(x,y,fast,cb){
-  const P=PET;if(ntfRM.matches){P.x=x;P.y=y;P.mode='idle';P.t=0;P.dur=2;P.go=null;cb&&cb();return null}
-  P.go={x,y,v:(fast?330:78)*(cfg.pet.speed||1)*(P.sz/96),cb};P.mode='move';P.t=0;if(Math.abs(x-P.x)>3)P.dir=x>P.x?1:-1;return P.go}
+  const W=innerWidth,sides=P.x<W/2?[-1,1]:[1,-1];let tx=sides[0]<0?-P.sz:W+P.sz;
+  for(const sd of sides){const x=sd<0?-P.sz:W+P.sz,pl=petPlan(P.x,P.y,x,P.y);if(pl&&pl.exact){tx=x;break}}   /* leave by whichever edge she can actually reach */
+  petWalkTo(tx,P.y,true,()=>{if(cfg.pet.stay==='notify'&&!P.ann)petHide()});P.go.leave=true;P.free=true}
+function petWalkTo(x,y,fast,cb,box){
+  const P=PET;if(ntfRM.matches){const f=navSnap(x,y);P.x=f.x;P.y=f.y;P.mode='idle';P.t=0;P.dur=2;P.go=null;cb&&cb();return null}
+  const pl=petPlan(P.x,P.y,x,y,box)||{pts:[{x,y}],x,y};if(!pl.pts.length)pl.pts.push({x:pl.x,y:pl.y});
+  P.go={x:pl.x,y:pl.y,tx:x,ty:y,box,v:(fast===true?330:fast===2?170:78)*(cfg.pet.speed||1)*(P.sz/96),cb,path:pl.pts,i:0,ver:NAV.ver};
+  P.mode='move';P.t=0;const w=pl.pts[0];if(Math.abs(w.x-P.x)>3)P.dir=w.x>P.x?1:-1;return P.go}
 function petHop(power){const P=PET;if(P.z>1)return;const k=P.sz/96;P.vz=Math.sqrt(2*2000*k*(power*P.sz*.6));P.sq=.22;P.sv=-4}
 function petDance(){const P=PET;if(ntfRM.matches){P.happy=1.2;return}P.mode='dance';P.t=0;P.nextHop=.1;P.spin=.001;P.happy=2.4;P.go=null;fxBurst(['💖','✨','🎵','⭐'],4)}
 function petClick(){
@@ -3145,11 +3266,15 @@ function drawPet(t){
   const dt=Math.min(.05,Math.max(.001,(t-(P.last||t))/1000));P.last=t;
   const W=innerWidth,H=innerHeight,A=petArea(),sz=P.sz,k=sz/96,now=performance.now(),Pt=P.P;
   P.t+=dt;P.happy=Math.max(0,P.happy-dt);P.talk=Math.max(0,P.talk-dt);
+  navScan();
+  /* a widget, panel or the dock landed on her (or she was dropped on one): shuffle out from under it */
+  if((P.mode==='idle'||P.mode==='sleep')&&!P.free&&!P.go&&now>P.escAt){
+    if(NAV.blk&&navHit(P.x,P.y)){P.escAt=now+1200;if(P.mode==='sleep'){P.mode='idle';P.happy=.6}petWalkTo(P.x,P.y,2)}else P.escAt=now+250}
   const vibe=S.playing&&P.mode==='idle'&&!P.ann;
   /* behaviour */
   if(P.ann&&!unread())petDismiss(false);
   if(P.mode==='idle'){
-    if(!P.ann&&P.t>P.dur){if(ntfRM.matches||Math.random()<.28){P.t=0;P.dur=2+Math.random()*4}else{const a=petPick();petWalkTo(a.x,a.y,false)}}
+    if(!P.ann&&P.t>P.dur){if(ntfRM.matches||Math.random()<.28){P.t=0;P.dur=2+Math.random()*4}else{const a=petPick();if(a)petWalkTo(a.x,a.y,false,null,petArea());else{P.t=0;P.dur=2+Math.random()*4}}}
     if(cfg.pet.sleep&&!S.playing&&!P.ann&&now-P.lastAct>75000){P.mode='sleep';P.t=0;P.zAt=0}
     if(cfg.pet.quips&&!P.ann&&!P.bub&&now>P.quipAt&&!panelKind){P.quipAt=now+(55+Math.random()*70)*1000;petSay(SD.timer.start&&Math.random()<.5?pickOne(AU_QSTUDY):S.playing&&Math.random()<.5?pickOne(AU_QMUSIC):pickOne(AU_QUIPS),4)}
   }else if(P.mode==='talk'){
@@ -3170,9 +3295,13 @@ function drawPet(t){
   /* locomotion */
   let moving=false,spd=0;
   if(P.mode==='move'&&P.go){
-    const dx=P.go.x-P.x,dy=P.go.y-P.y,d=Math.hypot(dx,dy),st=P.go.v*dt;
-    if(d<=st+1.5){P.x=P.go.x;P.y=P.go.y;const cb=P.go.cb;P.go=null;P.free=false;P.mode='idle';P.t=0;P.dur=1+Math.random()*2.5;if(cb)cb()}
-    else{P.x+=dx/d*st;P.y+=dy/d*st;if(Math.abs(dx)>3)P.dir=dx>0?1:-1;moving=true;spd=P.go.v}
+    const G=P.go;
+    if(G.ver!==NAV.ver){G.ver=NAV.ver;if(!petPathOk(G))petReplan(G)}          /* something moved: is my route still clear? */
+    const wp=G.path[G.i],dx=wp.x-P.x,dy=wp.y-P.y,d=Math.hypot(dx,dy),st=G.v*dt;
+    if(d<=st+1.5){P.x=wp.x;P.y=wp.y;
+      if(G.i<G.path.length-1)G.i++;
+      else{const cb=G.cb;P.go=null;P.free=false;P.mode='idle';P.t=0;P.dur=1+Math.random()*2.5;if(cb)cb()}}
+    else{P.x+=dx/d*st;P.y+=dy/d*st;if(Math.abs(dx)>3)P.dir=dx>0?1:-1;moving=true;spd=G.v}
   }
   if(!P.free&&P.mode!=='carried'){P.x=clamp(P.x,sz*.3,Math.max(sz*.31,W-sz*.3));P.y=clamp(P.y,sz*1.1,H-4)}
   if(moving)P.ph+=Math.min(15,8.5*spd/(78*k*(cfg.pet.speed||1)))*dt;
@@ -3220,7 +3349,8 @@ function drawPet(t){
   const ec='e-'+eye;if(ec!==P.eyeC){if(P.eyeC)P.el.classList.remove(P.eyeC);P.el.classList.add(ec);P.eyeC=ec}
   if(mo!==P.moC){P.moC=mo;const m=AU_MO[mo];Pt.mo.setAttribute('d',m[0]);Pt.mo.setAttribute('fill',m[1]);Pt.mo.setAttribute('stroke',m[2]);Pt.to.setAttribute('display',m[3]?'inline':'none')}
   const cg=vibe?.55+.45*Math.abs(bp):P.mode==='talk'?.55+.45*Math.abs(Math.sin(t/160)):.7;Pt.cl.style.opacity=Pt.cr.style.opacity=cg.toFixed(2);
-  Pt.st.setAttribute('transform',`translate(100 19) scale(${(.8+.28*Math.sin(t/420)).toFixed(3)}) rotate(${(Math.sin(t/900)*14).toFixed(1)}) translate(-100 -19)`);
+  Pt.st.setAttribute('transform',`translate(60 ${(9+Math.sin(t/520)*1.6).toFixed(2)}) rotate(${(Math.sin(t/1100)*5+(vibe?bp*4:0)).toFixed(1)}) scale(${(1+.05*Math.sin(t/700)+(vibe?.06*Math.abs(bp):0)).toFixed(3)} 1) translate(-60 -9)`);
+  Pt.gl.style.opacity=(cg*(P.mode==='sleep'?.35:1)).toFixed(2);
   P.el.style.transform=`translate3d(${(P.x-sz/2).toFixed(1)}px,${(P.y-sz*1.0833-P.z).toFixed(1)}px,0) scale(${dep.toFixed(3)})`;
   P.flip.style.transform=`scaleX(${(P.spin?Math.cos(P.spin):1)*P.dir})`;
   if(vibe&&now>P.noteAt){P.noteAt=now+1500;fx(pickOne(['♪','♫','🎵']),P.x+(Math.random()-.5)*sz*.6,P.y-sz*1.15)}
@@ -3247,7 +3377,7 @@ function ntfBoot(){petInit();ntfInit()}
   else if(tok&&cfg.clientId)startSpotify();
   else showWelcome();
   if(location.hash==='#demo')startDemo();
-  window.__aura={apply,cfg:()=>cfg,startDemo,applyPreset,setEdit,openPanel,S:()=>S,notify:pushNote,pet:()=>PET,inbox:()=>NL};
+  window.__aura={apply,cfg:()=>cfg,startDemo,applyPreset,setEdit,openPanel,S:()=>S,notify:pushNote,pet:()=>PET,nav:()=>NAV,inbox:()=>NL};
 })();
 })();
 </script>
