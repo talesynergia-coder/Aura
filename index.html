@@ -564,6 +564,19 @@ body.scn #stage,body.scn #kin,body.scn #cons{display:none!important}
 .nx-st{font-size:12px;margin:2px 0 6px}.nx-st i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#888}
 .nx-st.on i{background:#4ade80;box-shadow:0 0 8px #4ade80}.nx-st.connecting i{background:#fbbf24}.nx-st.error i{background:#f87171}
 @media (prefers-reduced-motion:reduce){#auri .au-badge,#tbNotif.ring svg{animation:none}#auBub.pop .bx{animation:none}#auFx span{animation-duration:.01s}}
+/* word burst scene */
+.wb-bg{position:absolute;inset:-18%;background:#0c0d12 center/cover no-repeat;filter:blur(22px) saturate(1.35) brightness(.75);animation:wbDrift 18s ease-in-out infinite alternate}
+@keyframes wbDrift{0%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.14) rotate(2deg) translate(2%,-2%)}100%{transform:scale(1.06) rotate(5deg) translate(-3%,1%)}}
+.wb-shade{position:absolute;inset:0;background:radial-gradient(ellipse 55% 75% at 50% 45%,transparent 30%,rgba(10,14,24,.78));box-shadow:inset 0 0 18px 3px rgba(255,255,255,.85),inset 0 0 70px 8px rgba(255,255,255,.28)}
+.wb-p{position:absolute;width:2px;height:22px;border-radius:2px;background:linear-gradient(transparent,rgba(255,255,255,.55));animation:wbFall linear infinite;opacity:0}
+@keyframes wbFall{0%{transform:translate(0,0) rotate(35deg);opacity:0}20%{opacity:.7}100%{transform:translate(-12vw,20vh) rotate(35deg);opacity:0}}
+.wb-clk{position:absolute;top:max(5vh,env(safe-area-inset-top));left:0;right:0;text-align:center;color:rgba(255,255,255,.72);font-family:"Bodoni 72",Didot,"Playfair Display",Georgia,serif}
+.wb-clk small{display:block;font-size:2.2vmin}.wb-clk b{display:block;font-weight:400;font-size:10vmin;line-height:1}
+.wb-w{position:absolute;left:50%;top:55%;white-space:nowrap;color:#fff;font-weight:800;letter-spacing:-.035em;line-height:1;font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;text-shadow:0 2px 24px rgba(0,0,0,.35);transition:transform .34s cubic-bezier(.2,.8,.2,1),opacity .34s,filter .34s;will-change:transform,opacity,filter}
+.wb-w i{font-style:normal;font-size:.6em;margin-left:.2em}
+.wb-disc{position:absolute;right:5vmin;bottom:max(5vmin,env(safe-area-inset-bottom));width:9vmin;height:9vmin;border-radius:50%;background:repeating-radial-gradient(#111 0 2px,#222 2px 3px);box-shadow:0 4px 18px rgba(0,0,0,.5);animation:wbSpin 3.6s linear infinite}
+.wb-disc:after{content:"";position:absolute;inset:22%;border-radius:50%;background:var(--wb-art) center/cover,#a22}
+@keyframes wbSpin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -796,6 +809,7 @@ PRESETS.marquee=SCN_P('led','LED marquee (dot-matrix sign)');
 PRESETS.terminal=SCN_P('term','Terminal (lyrics as a live log)');
 PRESETS.cassette=SCN_P('cassette','Cassette (spinning reels, handwritten label)');
 PRESETS.rain=SCN_P('rain','Rainy window (lyrics written by finger on foggy glass)');
+PRESETS.burst=SCN_P('burst','Word burst (one giant word at a time flying up over the cover)');
 PRESETS.radio=SCN_P('radio','Retro radio (tuner needle sweeps the dial)');
 PRESETS.flap=SCN_P('flap','Departures board (split-flap letters)');
 PRESETS.receipt=SCN_P('receipt','Receipt (lyrics print on thermal paper)');
@@ -1707,7 +1721,7 @@ const SCHEMA=[
   {type:'btn',l:'Preview the celebration',fn:()=>{closePanel();setTimeout(()=>bdayShow(true),250)}},
   {type:'note',l:(cfg.bday.md?(bdToday()?'Happy birthday! 🎉':'Next birthday in '+bdDaysUntil()+' day'+(bdDaysUntil()===1?'':'s')+'. '):'')+'Spotify doesn’t share your birthday with apps, so AURA asks once and keeps it on this device (it’s only included if you export your settings). On the day: a full-screen celebration with confetti, balloons and a cake to blow out, “Happy birthday” in your greeting, confetti on every song change, and a one-tap birthday mix.'}]},
  {t:'Full-screen scenes',items:[
-  {k:'scene',l:'Scene',type:'select',o:[['','Off — classic layouts'],['crawl','Cinema crawl'],['led','LED marquee'],['term','Terminal'],['cassette','Cassette'],['radio','Retro radio'],['flap','Departures board'],['receipt','Receipt'],['polaroid','Polaroid'],['rain','Rainy window']]},
+  {k:'scene',l:'Scene',type:'select',o:[['','Off — classic layouts'],['crawl','Cinema crawl'],['led','LED marquee'],['term','Terminal'],['cassette','Cassette'],['radio','Retro radio'],['flap','Departures board'],['receipt','Receipt'],['polaroid','Polaroid'],['rain','Rainy window'],['burst','Word burst']]},
   {k:'scn.led',l:'LED color',type:'select',o:[['amber','Amber'],['green','Green'],['red','Red'],['white','White'],['blue','Blue'],['accent','Album accent']]}]},
  {t:'Spatial view',items:[
   {k:'spatial.on',l:'Spatial view (3D panels)',type:'toggle'},
@@ -2754,6 +2768,44 @@ SCN.polaroid={
   }};
 
 /* ===== Rainy window: lyrics are written by finger on the fogged glass ===== */
+/* ===== Word burst: one giant word at a time, earlier words drift back ===== */
+const WB_ICON={love:'♥',heart:'♥',night:'☾',tonight:'☾',moon:'☾',star:'★',stars:'★',sun:'☀',fly:'✈',music:'♫',song:'♫',dance:'♫',rain:'☂',king:'♚',queen:'♛',flower:'✿',phone:'☎'};
+SCN.burst={
+  build(r){
+    this.bg=h('div','wb-bg');r.append(this.bg,h('div','wb-shade'));
+    for(let i=0;i<26;i++){const p=h('i','wb-p');p.style.cssText=`left:${Math.random()*105}%;top:${Math.random()*85}%;animation-duration:${2.5+Math.random()*4}s;animation-delay:${-Math.random()*6}s`;r.appendChild(p)}
+    const c=h('div','wb-clk');this.date=h('small');this.time=h('b');c.append(this.date,this.time);
+    this.stage=h('div');this.stage.style.cssText='position:absolute;inset:0';this.disc=h('div','wb-disc');
+    r.append(c,this.stage,this.disc);
+    this.words=[];this.els=new Map();this.art=null;this.key='';this.cur=-9;this.ct=0},
+  split(){ // synced lines -> words with estimated start times
+    const L=lyr.lines,out=[];
+    L.forEach((l,n)=>{const w=(l.s||'♪').trim().split(/\s+/),gap=(L[n+1]?L[n+1].t:l.t+4000)-l.t,span=Math.min(gap*.92,w.reduce((a,x)=>a+240+x.length*75,0));
+      const tot=w.reduce((a,x)=>a+x.length+2,0);let acc=0;for(const x of w){out.push({t:l.t+span*acc/tot,s:x});acc+=x.length+2}});
+    return out},
+  tick(t){
+    const tr=scnTrack(),play=S.playing?'running':'paused';
+    if(tr.art!==this.art){this.art=tr.art;const u=tr.art?`url("${tr.art}")`:'';this.bg.style.backgroundImage=u;this.disc.style.setProperty('--wb-art',u||'none')}
+    this.disc.style.animationPlayState=play;
+    if(t-this.ct>1000){this.ct=t;const d=new Date();this.date.textContent=d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});this.time.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+    const ok=lyr.state==='ok'&&lyr.lines.length,key=tr.id+':'+lyr.state+':'+(ok?lyr.lines.length:0);
+    if(this.for!==lyr||this.key!==key){this.for=lyr;this.key=key;this.cur=-9;this.stage.textContent='';this.els.clear();
+      this.words=ok?this.split():[{t:-1,s:S.track&&lyr.state!=='loading'?tr.name:scnMsg()}]}
+    const W=this.words,P=ok?pos()+cfg.lyrics.offset:0;
+    let lo=0,hi=W.length-1,i=-1;while(lo<=hi){const m=(lo+hi)>>1;if(W[m].t<=P){i=m;lo=m+1}else hi=m-1}
+    if(i===this.cur)return;this.cur=i;
+    for(const[k,e]of this.els)if(k<i-3||k>i+1){e.remove();this.els.delete(k)}
+    for(let k=Math.max(0,i-3);k<=Math.min(W.length-1,i+1);k++){
+      let e=this.els.get(k);
+      if(!e){const s=W[k].s,ic=WB_ICON[s.toLowerCase().replace(/[^a-z]/g,'')];e=h('div','wb-w',s);if(ic)e.appendChild(h('i',null,ic+'\uFE0E'));
+        e.style.fontSize=`min(15vmin,${(130/Math.max(4,s.length+(ic?1:0))).toFixed(1)}vw)`;this.stage.appendChild(e);this.els.set(k,e);this.place(e,k-i+(k<=i?-1:1));e.offsetWidth}
+      this.place(e,k-i,k)}
+  },
+  place(e,d,k=0){ // d: 1 = incoming, 0 = current, negative = receding
+    const side=k%2?1:-1;
+    const[x,y,sc,o,b]=d>0?[side*4,27,1.9,.4,11]:d===0?[0,0,1,1,0]:d===-1?[side*5,-14,.46,.85,.6]:d===-2?[-side*3,-20,.3,.55,1.4]:[side*2,-24,.22,.25,2.5];
+    e.style.transform=`translate(-50%,-50%) translate(${x}vw,${y}vh) scale(${sc})`;e.style.opacity=o;e.style.filter=b?`blur(${b}px)`:'none'}
+};
 SCN.rain={
   build(r){
     r.style.background='linear-gradient(#070a14,#0d1022 60%,#14101a)';
